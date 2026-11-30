@@ -5,242 +5,586 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chest GUI Datapack Üreticisi</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f5f7;--sf:#fff;--tx:#14181f;--mu:#5b6573;--bd:#d5d9e0;--ac:#0a7d6b;--er:#b3261e;--wr:#8a5a00;--sl:#8b8b8b;color-scheme:light}
+:root{box-sizing:border-box;--bg:#f4f5f7;--sf:#fff;--tx:#14181f;--mu:#5b6573;--bd:#d5d9e0;--ac:#0a7d6b;--er:#b3261e;--wr:#8a5a00;--sl:#8b8b8b;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--sf:#171b22;--tx:#e6e9ee;--mu:#9aa4b2;--bd:#2c333d;--ac:#3dd6b8;--er:#ff7b72;--wr:#e3b341;--sl:#4a4a4a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0e1116;--sf:#171b22;--tx:#e6e9ee;--mu:#9aa4b2;--bd:#2c333d;--ac:#3dd6b8;--er:#ff7b72;--wr:#e3b341;--sl:#4a4a4a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 340px}.full{grid-column:1/-1}}
-h1{font-size:20px;margin:0}h2{font-size:14px;margin:0 0 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
-p.sub{margin:2px 0 0;color:var(--mu);font-size:13px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;min-width:0}
-label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
-input,select,textarea{width:100%;padding:7px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
-textarea{min-height:60px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:520px;margin:0 auto}
-.s{aspect-ratio:1;border:2px solid var(--bd);background:var(--sl);border-radius:4px;cursor:pointer;font:600 10px/1.1 ui-monospace,monospace;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:2px;text-align:center;word-break:break-all}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:12px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1fr) 380px}.full{grid-column:1/-1}}
+h1{font-size:18px;margin:0}h2{font-size:12px;margin:0 0 6px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+p.sub{margin:2px 0 0;color:var(--mu);font-size:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px;min-width:0}
+label{display:block;font-size:11px;color:var(--mu);margin:6px 0 2px}
+input,select,textarea{width:100%;padding:6px 7px;border:1px solid var(--bd);border-radius:5px;background:var(--bg);color:var(--tx);font:inherit;font-size:13px}
+textarea{min-height:52px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.row{display:flex;gap:6px}.row>*{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:480px;margin:0 auto}
+.s{aspect-ratio:1;border:2px solid var(--bd);background:var(--sl);border-radius:4px;cursor:pointer;font:600 9px/1.05 ui-monospace,monospace;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:1px;text-align:center;word-break:break-all}
 .s.sel{outline:3px solid var(--ac);outline-offset:1px}
 .s.on{background:#2b3a55}
-.s small{font-size:9px;opacity:.8}
-button{padding:7px 12px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
+.s small{font-size:8px;opacity:.8}
+button{padding:6px 10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:5px;font:inherit;font-size:12px;cursor:pointer}
 button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
-@media(prefers-color-scheme:dark){button.p{color:#04201a}}
-.chk{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px}.chk input{width:auto}
-.files{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-.files button{font-size:12px;padding:3px 7px}.files button.a{border-color:var(--ac);color:var(--ac)}
+.chk{display:flex;gap:5px;align-items:center;margin-top:6px;font-size:12px}.chk input{width:auto}
+.files{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+.files button{font-size:11px;padding:2px 6px}.files button.a{border-color:var(--ac);color:var(--ac)}
 .wrap{overflow-x:auto}
-pre{margin:0;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;max-height:380px;overflow:auto}
-.d{font-size:13px;margin:3px 0}.d.error{color:var(--er)}.d.warning{color:var(--wr)}.d.info{color:var(--mu)}
-.note{font-size:12px;color:var(--mu);margin-top:6px}
+pre{margin:0;padding:8px;background:var(--bg);border:1px solid var(--bd);border-radius:5px;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;max-height:340px;overflow:auto}
+.d{font-size:12px;margin:2px 0}.d.error{color:var(--er)}.d.warning{color:var(--wr)}.d.info{color:var(--mu)}
+.note{font-size:11px;color:var(--mu);margin-top:4px}
+.tabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.tabs button{font-size:11px}.tabs button.a{border-color:var(--ac);color:var(--ac);font-weight:600}
 </style>
 </head>
 <body>
 <main>
-<header class="full"><h1>Chest GUI Datapack Üreticisi</h1>
-<p class="sub">Slotları tasarla, datapack dosyalarını üret. Her şey tarayıcıda çalışır; sunucu, veritabanı ve indirme yok, dosyaları kopyalarsın.</p></header>
+<header class="full">
+  <h1>Chest GUI Datapack Üreticisi</h1>
+  <p class="sub">Çoklu sayfa, toggle / cycle / radio / tab / indicator / progress, condition / cost / cooldown, live text, entity + block container, shift / left / drop detection. Tamamen tarayıcıda çalışır.</p>
+</header>
 
 <section class="card">
-<h2>Sandık</h2>
-<div class="grid" id="grid"></div>
-<div class="row" style="margin-top:12px">
-<div><label>Satır</label><select id="rows"></select></div>
-<div><label>Sürüm</label><select id="ver"><option value="48">1.21.1</option><option value="57">1.21.3</option><option value="61" selected>1.21.4</option><option value="71">1.21.5</option></select></div>
-<div><label>Özel pack_format</label><input id="cpf" type="number" min="1" placeholder="boş = yukarıdaki"></div>
-</div>
-<div class="row">
-<div><label>Namespace</label><input id="ns" value="my_gui"></div>
-<div><label>Menü ID</label><input id="menu" value="main_menu"></div>
-</div>
-<label>Başlık</label><input id="title" value="Ana Menü">
-<div class="row"><div><label>Proje adı</label><input id="pname" value="Chest GUI"></div><div><label>Yazar</label><input id="author" value="Legends11"></div></div>
-<div class="chk"><input type="checkbox" id="trig" checked><span>/trigger ile açılış</span></div>
-<div class="chk"><input type="checkbox" id="anti" checked><span>Eşya çalma koruması</span></div>
+  <h2>Menü Ayarları</h2>
+  <div class="row">
+    <div><label>Namespace</label><input id="ns" value="my_gui"></div>
+    <div><label>Menü ID</label><input id="menu" value="main_menu"></div>
+  </div>
+  <label>Görünen İsim</label><input id="title" value="Ana Menü">
+  <div class="row">
+    <div><label>Container</label>
+      <select id="ctype">
+        <option value="chest_minecart">Chest Minecart (27)</option>
+        <option value="hopper_minecart">Hopper Minecart (5)</option>
+        <option value="oak_chest_boat">Oak Chest Boat (27)</option>
+        <option value="chest">Chest Block (27)</option>
+        <option value="large_chest">Large Chest (54)</option>
+        <option value="barrel">Barrel (27)</option>
+        <option value="hopper">Hopper (5)</option>
+        <option value="shulker_box">Shulker Box (27)</option>
+      </select>
+    </div>
+    <div><label>Y Offset (entity)</label><input id="yoff" type="number" step="0.1" value="1.0"></div>
+  </div>
+  <div class="row">
+    <div><label>Block Pos X</label><input id="posx" type="number" value="0"></div>
+    <div><label>Y</label><input id="posy" type="number" value="64"></div>
+    <div><label>Z</label><input id="posz" type="number" value="0"></div>
+    <div><label>Facing</label>
+      <select id="facing"><option>north</option><option>south</option><option>east</option><option>west</option></select>
+    </div>
+  </div>
+  <div class="row">
+    <div><label>Timer (tick)</label><input id="timer" type="number" value="900"></div>
+    <div><label>Distance Close</label><input id="dist" type="number" value="32"></div>
+  </div>
+  <div class="chk"><input type="checkbox" id="follow" checked><span>Entity takip etsin (follow)</span></div>
+  <div class="chk"><input type="checkbox" id="fill_empty" checked><span>Boş slotları filler ile doldur</span></div>
+  <label>Click Detection</label>
+  <div class="row">
+    <div class="chk"><input type="checkbox" id="det_shift" checked><span>shift</span></div>
+    <div class="chk"><input type="checkbox" id="det_left" checked><span>left</span></div>
+    <div class="chk"><input type="checkbox" id="det_drop"><span>drop</span></div>
+  </div>
+  <label>Default Filler</label><input id="filler" value="minecraft:gray_stained_glass_pane">
+</section>
+
+<section class="card">
+  <h2>Sayfalar</h2>
+  <div class="tabs" id="pageTabs"></div>
+  <div class="row">
+    <button id="addPage">+ Sayfa Ekle</button>
+    <button id="delPage">Sayfayı Sil</button>
+  </div>
+  <div class="grid" id="grid"></div>
 </section>
 
 <section class="card" id="insp">
-<h2>Slot <span id="sn">-</span></h2>
-<label>Eşya ID</label><input id="item" list="items" placeholder="minecraft:diamond">
-<datalist id="items"></datalist>
-<div class="row"><div><label>Adet</label><input id="count" type="number" min="1" max="99" value="1"></div><div><label>Rol</label><select id="role"><option value="button">Buton</option><option value="decorative">Dekor</option><option value="close">Kapat</option><option value="navigation">Gezinti</option></select></div></div>
-<div class="row"><div><label>Ad</label><input id="name"></div><div style="max-width:70px"><label>Renk</label><input id="color" type="color" value="#ffffff" style="padding:2px;height:34px"></div></div>
-<label>Lore (satır satır)</label><textarea id="lore"></textarea>
-<label>Tıklama aksiyonu</label>
-<select id="act"><option value="none">Yok</option><option value="tellraw">Mesaj</option><option value="give_item">Eşya ver</option><option value="command">Komut</option><option value="close_gui">Kapat</option></select>
-<label>Mesaj / verilecek eşya ID</label><input id="msg">
-<label>Komutlar (satır başına bir, @s kullan)</label><textarea id="cmds"></textarea>
-<div class="chk"><input type="checkbox" id="glint"><span>Parıltı</span></div>
-<div class="row" style="margin-top:10px"><button id="clr">Slotu temizle</button><button id="fill">Boşları cam ile doldur</button></div>
+  <h2>Slot <span id="sn">-</span> — Widget</h2>
+  <label>Kind</label>
+  <select id="kind">
+    <option value="button">button</option>
+    <option value="label">label</option>
+    <option value="separator">separator</option>
+    <option value="toggle">toggle</option>
+    <option value="counter">counter</option>
+    <option value="nav">nav</option>
+    <option value="progress">progress</option>
+    <option value="close">close</option>
+    <option value="confirm">confirm</option>
+    <option value="random">random</option>
+    <option value="link">link</option>
+    <option value="cycle">cycle</option>
+    <option value="radio">radio</option>
+    <option value="tab">tab</option>
+    <option value="indicator">indicator</option>
+  </select>
+  <label>Eşya ID</label><input id="item" list="items" placeholder="minecraft:diamond">
+  <datalist id="items"></datalist>
+  <div class="row">
+    <div><label>Adet</label><input id="count" type="number" min="1" max="99" value="1"></div>
+    <div><label>Action ID</label><input id="aid" placeholder="otomatik"></div>
+  </div>
+  <div class="row">
+    <div><label>Ad</label><input id="name"></div>
+    <div style="max-width:70px"><label>Renk</label><input id="color" type="color" value="#ffffff" style="padding:2px;height:32px"></div>
+  </div>
+  <label>Lore (satır satır)</label><textarea id="lore"></textarea>
+  <div class="chk"><input type="checkbox" id="glint"><span>Parıltı</span></div>
+  <div class="chk"><input type="checkbox" id="clickable" checked><span>Tıklanabilir</span></div>
+
+  <div id="extraFields"></div>
+
+  <label>Commands (satır başına)</label><textarea id="cmds"></textarea>
+  <label>Functions (satır başına)</label><textarea id="fns"></textarea>
+  <label>Sound</label><input id="sound" placeholder="minecraft:ui.button.click">
+  <label>Success Message</label><input id="smsg">
+  <label>Cooldown (tick)</label><input id="cd" type="number" value="0">
+  <label>Condition (JSON)</label><textarea id="cond" placeholder='{"type":"score","score":"coins","matches":"1.."}'></textarea>
+  <label>Costs (JSON list)</label><textarea id="costs" placeholder='[{"item":"minecraft:diamond","count":1}]'></textarea>
+
+  <div class="row" style="margin-top:8px">
+    <button id="clr">Slotu temizle</button>
+    <button id="fill">Boşları cam ile doldur</button>
+  </div>
 </section>
 
 <section class="card full">
-<h2>Tanılar</h2><div id="diag"></div>
+  <h2>Tanılar</h2>
+  <div id="diag"></div>
 </section>
 
 <section class="card full">
-<h2>Proje (JSON)</h2><textarea id="pj" style="min-height:80px" placeholder="Dışa aktarılan JSON burada görünür; içe aktarmak için buraya yapıştır"></textarea><div class="row" style="margin-top:8px;flex:none"><button id="pex" style="flex:none">Dışa aktar</button><button id="pim" style="flex:none">İçe aktar</button><span id="ps" class="note" style="align-self:center"></span></div>
+  <h2>Proje (JSON)</h2>
+  <textarea id="pj" style="min-height:70px" placeholder="Dışa aktarılan JSON burada; içe aktarmak için yapıştır"></textarea>
+  <div class="row" style="margin-top:6px;flex:none">
+    <button id="pex" style="flex:none">Dışa aktar</button>
+    <button id="pim" style="flex:none">İçe aktar</button>
+    <span id="ps" class="note" style="align-self:center"></span>
+  </div>
 </section>
 
 <section class="card full">
-<h2>Üretilen dosyalar <span id="fmeta" style="text-transform:none;letter-spacing:0"></span></h2>
-<div class="files" id="files"></div>
-<div class="row" style="margin-bottom:8px;flex:none"><button class="p" id="copy" style="flex:none">Dosyayı kopyala</button><button id="dl" style="flex:none">Zip indir</button><span id="cs" class="note" style="align-self:center"></span></div>
-<div class="wrap"><pre id="out"></pre></div>
-<p class="note">Zip indir düğmesi yerelde veya kendi barındırmanda çalışır (claude.ai önizlemesinde engellenebilir). Hiçbir komut Minecraft'ta test edilmedi.</p>
+  <h2>Üretilen dosyalar <span id="fmeta"></span></h2>
+  <div class="files" id="files"></div>
+  <div class="row" style="margin-bottom:6px;flex:none">
+    <button class="p" id="copy" style="flex:none">Dosyayı kopyala</button>
+    <button id="dl" style="flex:none">Zip indir</button>
+    <span id="cs" class="note" style="align-self:center"></span>
+  </div>
+  <div class="wrap"><pre id="out"></pre></div>
+  <p class="note">Tam motor gömülü. Üretilen datapack temiz isimlendirme kullanır.</p>
 </section>
 </main>
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)};
-var ITEMS="stone,diamond,emerald,gold_ingot,iron_ingot,netherite_ingot,apple,golden_apple,bread,cooked_beef,compass,clock,book,writable_book,ender_pearl,ender_chest,chest,barrier,arrow,bow,diamond_sword,diamond_pickaxe,nether_star,totem_of_undying,experience_bottle,paper,name_tag,oak_sign,lime_dye,red_dye,black_stained_glass_pane,gray_stained_glass_pane,white_stained_glass_pane,light_blue_stained_glass_pane,red_stained_glass_pane".split(",");
-$("items").innerHTML=ITEMS.map(function(i){return '<option value="minecraft:'+i+'">'}).join("");
-for(var r=1;r<=6;r++)$("rows").innerHTML+='<option value="'+r+'"'+(r==3?' selected':'')+'>'+r+' ('+r*9+' slot)</option>';
-var slots={},sel=null,cur="",cache={};
-function san(s,fb){s=String(s).trim().toLowerCase().replace(/[^a-z0-9_]/g,"_").replace(/^_+|_+$/g,"").slice(0,32);return s.length>=2?s:fb}
-function itemId(s){s=String(s).trim().toLowerCase();if(s.indexOf(":")<0)s="minecraft:"+s;return /^[a-z0-9_.-]+:[a-z0-9_\/.-]+$/.test(s)&&s.length<=96?s:"minecraft:stone"}
-function hex(c){return /^#[0-9A-Fa-f]{6}$/.test(c)?c.toUpperCase():"#FFFFFF"}
-function cmdLine(c){return String(c).replace(/[\r\n\0]/g," ").trim().replace(/^\/+/,"").slice(0,1024)}
-var BAN=["stop","op ","deop ","ban ","ban-ip ","pardon ","whitelist ","save-off","jfr ","perf ","debug "];
-function danger(c){var n=cmdLine(c).toLowerCase();for(var i=0;i<BAN.length;i++){var b=BAN[i];if(n===b.trim()||n.indexOf(b)===0)return b.trim()}return (n.indexOf("run stop")>=0||n.indexOf("run op ")>=0)?"execute-escalated-admin-command":null}
-function sq(o){return "'"+JSON.stringify(o).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+"'"}
-function es(v){return '"'+String(v).replace(/[\r\n\0]/g," ").slice(0,256).replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"'}
-function tc(t,c,b){return{text:String(t).slice(0,256),color:hex(c),bold:!!b,italic:false,underlined:false,strikethrough:false}}
-function stack(s,ns,menu){
- var cd="{qsl_gui:1b,ns:"+es(ns)+",menu:"+es(menu)+",slot:"+s.slot+",role:"+es(s.role)+",locked:1b}";
- var p=["minecraft:custom_data="+cd,"minecraft:custom_name="+sq(tc(s.name||" ",s.color))];
- if(s.lore.length)p.push("minecraft:lore=["+s.lore.map(function(l){return sq(tc(l,"#AAAAAA"))}).join(",")+"]");
- if(s.glint)p.push("minecraft:enchantment_glint_override=true");
- return s.item+"["+p.join(",")+"] "+s.count}
-function target(s,mc){return mc?"entity @s container."+s.slot:(s.slot<27?"block ~ ~ ~ container."+s.slot:"block ~1 ~ ~ container."+(s.slot-27))}
-function unlessRef(s,mc){return mc?"items entity @s container."+s.slot:(s.slot<27?"items block ~ ~ ~ container."+s.slot:"items block ~1 ~ ~ container."+(s.slot-27))}
-var CMDS=new Set('advancement attribute ban ban-ip banlist bossbar clear clone damage data datapack debug defaultgamemode deop difficulty effect enchant execute experience fill fillbiome forceload function gamemode gamerule give help item jfr kick kill list locate loot me msg op pardon pardon-ip particle perf place placefeature playsound publish random recipe reload return ride save-all save-off save-on say schedule scoreboard seed setblock setidletimeout setworldspawn spawnpoint spectate spreadplayers stop stopsound summon tag team teammsg tell tellraw testfor testforblock testforblocks tick time title tm tp transfer trigger weather whitelist worldborder xp'.split(' '));
-function bal(t){var d=0,q=false,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c==='\\')i++;else if(c==='"')q=false;continue}if(c==='"')q=true;else if(c==='{'||c==='[')d++;else if(c==='}'||c===']'){d--;if(d<0)return[!q,false]}}return[!q,d===0]}
-function lint(t){var o=[],b=bal(t),f=t.split(/\s+/)[0].toLowerCase();
- if(!b[1])o.push(['error','Dengesiz [ ] veya { }; fonksiyon dosyasi ayristirilamaz.']);
- if(!b[0])o.push(['error','Dengesiz cift tirnak.']);
- if(!CMDS.has(f))o.push(['error','Bilinmeyen komut: '+f]);
- if(f==='execute'){if(!/\brun\b/.test(t))o.push(['error','execute, run olmadan hicbir sey yapmaz.']);else if(/\brun\s*$/.test(t))o.push(['error','run sonrasinda komut yok.'])}
- if(/(^|\s)@a(\s|$)/.test(t)&&f!=='tellraw'&&f!=='title')o.push(['warning','@a herkesi hedefler; tek tik tum oyunculari etkiler.']);
- if(/@e\b(?!\[)/.test(t))o.push(['warning','Secicisiz @e yuklu tum varliklari eser.']);
- if(f==='function'&&!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(t.split(/\s+/)[1]||''))o.push(['error','function icin ad alanli yol gerekir (or. pack:menu/open).']);
- if(f==='scoreboard'&&!/\b(objectives|players)\b/.test(t))o.push(['error','scoreboard alt komutu eksik: objectives veya players.']);
- return o}
-function slotCmds(s,diag){
- var o=[];
- if(s.act==="tellraw"&&s.msg.trim())o.push("tellraw @s "+JSON.stringify({text:s.msg.trim().slice(0,320),color:"#55FF55"}));
- if(s.act==="give_item"){o.push("give @s "+itemId(s.msg||"diamond")+" 1")}
- if(s.act==="command"){s.cmds.split("\n").forEach(function(r){var c=cmdLine(r);if(!c)return;var d=danger(c);
-  if(d){diag.push(["error","Slot "+s.slot+": '"+d+"' yönetici komutu engellendi."]);return}
-  var bad=false;lint(c).forEach(function(x){if(x[0]==='error')bad=true;diag.push([x[0],'Slot '+s.slot+': '+x[1]+(x[0]==='error'?' (komut atlandi)':'')])});
-  if(bad)return;
-  if(/@p|@r/.test(c))diag.push(["warning","Slot "+s.slot+": @p/@r yerine tıklayanı kesin hedefleyen @s önerilir."]);
-  o.push(c)})}
- return o}
-function compile(){
- var ns=san($("ns").value,"qsl_gui"),menu=san($("menu").value,"main_menu"),rows=+$("rows").value,mc=rows<=3,pf=+$("ver").value;
- var diag=[],files={},total=rows*9,pn=$("pname").value.trim()||"Chest GUI";
- if(ns!==$("ns").value.trim())diag.push(["warning","Namespace '"+ns+"' olarak normalize edildi."]);
- if(menu!==$("menu").value.trim())diag.push(["warning","Menü ID '"+menu+"' olarak normalize edildi."]);
- diag.push(["info",mc?rows*9+" slot: chest_minecart mimarisi.":rows*9+" slot: çift sandık (marker + setblock) mimarisi; blok koyar."]);
- var list=Object.keys(slots).map(Number).filter(function(n){return n<total&&slots[n].item}).sort(function(a,b){return a-b}).map(function(n){return slots[n]});
- if(!list.length)diag.push(["warning","Hiç eşya tanımlı değil."]);
- var tobj="qsl."+ns+"."+menu,tag="qsl_ses_"+ns+"_"+menu,tj=JSON.stringify(tc($("title").value||"Menü","#FFFFFF",true)).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
- var key="{qsl_gui:1b,ns:"+es(ns)+",menu:"+es(menu)+"}",B="data/"+ns+"/function/menu/"+menu+"/";
- var cpf=parseInt($('cpf').value,10),dsc=pn+' (Chest GUI Üreticisi)';if(cpf>0)diag.push(['info','Özel pack_format '+cpf+': pack.mcmeta min_format/max_format olarak yazildi; dogrulanmadi.']);files['pack.mcmeta']=JSON.stringify({pack:cpf>0?{description:dsc,min_format:cpf,max_format:cpf}:{pack_format:pf,supported_formats:{min_inclusive:48,max_inclusive:71},description:dsc}},null,2)+'\n';
- files["data/minecraft/tags/function/load.json"]=JSON.stringify({values:[ns+":load"]},null,2)+"\n";
- files["data/minecraft/tags/function/tick.json"]=JSON.stringify({values:[ns+":tick"]},null,2)+"\n";
- var trig=$("trig").checked,load=["scoreboard objectives add qsl.sid dummy","scoreboard objectives add qsl.open dummy"];
- if(trig)load.push("scoreboard objectives add "+tobj+" trigger");
- load.push("scoreboard players add #next qsl.sid 0");
- files["data/"+ns+"/function/load.mcfunction"]=load.join("\n")+"\n";
- var tick=[];
- if(trig)tick.push("scoreboard players enable @a "+tobj,"execute as @a[scores={"+tobj+"=1..}] at @s run function "+ns+":menu/"+menu+"/open","scoreboard players reset @a[scores={"+tobj+"=1..}] "+tobj);
- tick.push("execute as @e[tag="+tag+"] at @s run function "+ns+":menu/"+menu+"/session_tick");
- files["data/"+ns+"/function/tick.mcfunction"]=tick.join("\n")+"\n";
- var open=["execute if score @s qsl.open matches 1.. run function "+ns+":menu/"+menu+"/close","scoreboard players add #next qsl.sid 1","scoreboard players operation @s qsl.sid = #next qsl.sid","scoreboard players set @s qsl.open 1"];
- if(mc)open.push("summon minecraft:chest_minecart ~ ~1.05 ~ {NoGravity:1b,Silent:1b,Invulnerable:1b,CustomName:'"+tj+"',Tags:[\"qsl_gui_entity\",\""+tag+"\",\"qsl_init\"]}",
-  "scoreboard players operation @e[type=minecraft:chest_minecart,tag=qsl_init,limit=1] qsl.sid = @s qsl.sid",
-  "execute as @e[type=minecraft:chest_minecart,tag=qsl_init,limit=1] at @s run function "+ns+":menu/"+menu+"/render",
-  "tag @e[type=minecraft:chest_minecart,tag=qsl_init] remove qsl_init");
- else open.push("summon minecraft:marker ~ ~2 ~ {Tags:[\"qsl_gui_entity\",\""+tag+"\",\"qsl_init\"]}",
-  "scoreboard players operation @e[type=minecraft:marker,tag=qsl_init,limit=1] qsl.sid = @s qsl.sid",
-  "execute at @e[type=minecraft:marker,tag=qsl_init,limit=1] run setblock ~ ~ ~ minecraft:chest[facing=south,type=right]{CustomName:'"+tj+"'} replace",
-  "execute at @e[type=minecraft:marker,tag=qsl_init,limit=1] run setblock ~1 ~ ~ minecraft:chest[facing=south,type=left]{CustomName:'"+tj+"'} replace",
-  "execute as @e[type=minecraft:marker,tag=qsl_init,limit=1] at @s run function "+ns+":menu/"+menu+"/render",
-  "tag @e[type=minecraft:marker,tag=qsl_init] remove qsl_init");
- files[B+"open.mcfunction"]=open.join("\n")+"\n";
- var rd=mc?["data remove entity @s Items"]:["data remove block ~ ~ ~ Items","data remove block ~1 ~ ~ Items"];
- list.forEach(function(s){rd.push("item replace "+target(s,mc)+" with "+stack(s,ns,menu))});
- files[B+"render.mcfunction"]=rd.join("\n")+"\n";
- var kill=mc?["execute if score #owner_alive qsl.sid matches 0 run data remove entity @s Items"]:["execute if score #owner_alive qsl.sid matches 0 run data remove block ~ ~ ~ Items","execute if score #owner_alive qsl.sid matches 0 run data remove block ~1 ~ ~ Items","execute if score #owner_alive qsl.sid matches 0 run fill ~ ~ ~ ~1 ~ ~ minecraft:air replace"];
- var st=["scoreboard players operation #active_sid qsl.sid = @s qsl.sid","scoreboard players set #owner_alive qsl.sid 0","execute as @a[scores={qsl.open=1..},distance=..8] if score @s qsl.sid = #active_sid qsl.sid run scoreboard players set #owner_alive qsl.sid 1"].concat(kill,[
-  "execute if score #owner_alive qsl.sid matches 0 as @a if score @s qsl.sid = #active_sid qsl.sid run scoreboard players set @s qsl.open 0",
-  "execute if score #owner_alive qsl.sid matches 0 as @a if score @s qsl.sid = #active_sid qsl.sid run clear @s *[minecraft:custom_data~"+key+"]",
-  "execute if score #owner_alive qsl.sid matches 0 run kill @s"]);
- list.forEach(function(s){st.push("execute if score #owner_alive qsl.sid matches 1 unless "+unlessRef(s,mc)+" *[minecraft:custom_data~{qsl_gui:1b,slot:"+s.slot+"}] run function "+ns+":menu/"+menu+"/click/slot_"+s.slot)});
- files[B+"session_tick.mcfunction"]=st.join("\n")+"\n";
- var cl=["scoreboard players operation #closing_sid qsl.sid = @s qsl.sid","scoreboard players set @s qsl.open 0","clear @s *[minecraft:custom_data~"+key+"]"];
- if(mc)cl.push("execute as @e[type=minecraft:chest_minecart,tag="+tag+"] if score @s qsl.sid = #closing_sid qsl.sid run data remove entity @s Items","execute as @e[type=minecraft:chest_minecart,tag="+tag+"] if score @s qsl.sid = #closing_sid qsl.sid run kill @s");
- else cl.push("execute as @e[type=minecraft:marker,tag="+tag+"] if score @s qsl.sid = #closing_sid qsl.sid at @s run data remove block ~ ~ ~ Items","execute as @e[type=minecraft:marker,tag="+tag+"] if score @s qsl.sid = #closing_sid qsl.sid at @s run data remove block ~1 ~ ~ Items","execute as @e[type=minecraft:marker,tag="+tag+"] if score @s qsl.sid = #closing_sid qsl.sid at @s run fill ~ ~ ~ ~1 ~ ~ minecraft:air replace","execute as @e[type=minecraft:marker,tag="+tag+"] if score @s qsl.sid = #closing_sid qsl.sid run kill @s");
- files[B+"close.mcfunction"]=cl.join("\n")+"\n";
- list.forEach(function(s){
-  var cc=["# Slot "+s.slot+" tıklama işleyicisi"];
-  if($("anti").checked)cc.push("execute as @a[scores={qsl.open=1..}] if score @s qsl.sid = #active_sid qsl.sid run clear @s *[minecraft:custom_data~"+key+"]","execute as @e[type=minecraft:item,distance=..8] if items entity @s contents *[minecraft:custom_data~"+key+"] run kill @s");
-  cc.push("item replace "+target(s,mc)+" with "+stack(s,ns,menu));
-  slotCmds(s,diag).forEach(function(c){cc.push("execute as @a[scores={qsl.open=1..}] if score @s qsl.sid = #active_sid qsl.sid at @s run "+c)});
-  if(s.role==="close"||s.act==="close_gui")cc.push("execute as @a[scores={qsl.open=1..}] if score @s qsl.sid = #active_sid qsl.sid at @s run function "+ns+":menu/"+menu+"/close");
-  files[B+"click/slot_"+s.slot+".mcfunction"]=cc.join("\n")+"\n"});
- files["README_KURULUM.md"]="# "+pn+"\n\nDatapack'i dünyanın `datapacks/` klasörüne koy, `/reload` çalıştır.\n\n- Açma: `/trigger "+tobj+"` veya `/function "+ns+":menu/"+menu+"/open`\n- Yazar: "+($("author").value||"-")+"\n- Bu paket AI ile üretilen bir araçla oluşturuldu.\n";
- return{files:files,diag:diag}}
 
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   Chest GUI Generator Core (renamed, clean identifiers)
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+
+function escapeSnbtString(s){return String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"');}
+function pyFloat(x){const n=Number(x);return Number.isInteger(n)?n.toFixed(1):String(n);}
+function safeName(s){return String(s).replace(/[^a-zA-Z0-9_]/g,"_").slice(0,40);}
+function hash8(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return(h>>>0).toString(16).padStart(8,"0");}
+function validateIdentifier(v,field){const s=String(v);if(!s)throw new Error(`Invalid ${field}: empty`);if(/[/\\]|\.\./.test(s))throw new Error(`Invalid ${field}: path`);if(!/^[a-z0-9._-]+$/.test(s))throw new Error(`Invalid ${field}: ${s}`);return s;}
+
+function mkText(text,opts={}){return{text:text==null?"":String(text),italic:!!opts.italic,color:opts.color??null,bold:opts.bold??null,underlined:opts.underlined??null};}
+function partFields(p){const out=[];if(p.score)out.push(["score",{name:p.score.name,objective:p.score.objective}]);else if(p.selector)out.push(["selector",p.selector]);else out.push(["text",p.text??(p.placeholder?`{${p.placeholder}}`:"")]);if(p.color!=null)out.push(["color",p.color]);if(p.bold!=null)out.push(["bold",p.bold]);if(p.italic!=null)out.push(["italic",p.italic]);if(p.underlined!=null)out.push(["underlined",p.underlined]);return out;}
+function snbtValue(v){if(typeof v==="string")return`"${escapeSnbtString(v)}"`;if(typeof v==="boolean")return v?"true":"false";if(v&&typeof v==="object")return"{"+Object.entries(v).map(([k,x])=>`${k}:${snbtValue(x)}`).join(",")+"}";return String(v);}
+function textToSnbt(t){const parts=[`text:"${escapeSnbtString(t.text)}"`];parts.push(`italic:${!!t.italic}`);if(t.color!=null)parts.push(`color:"${t.color}"`);if(t.bold!=null)parts.push(`bold:${t.bold?"true":"false"}`);if(t.underlined!=null)parts.push(`underlined:${t.underlined?"true":"false"}`);if(t.extra&&t.extra.length)parts.push(`extra:[${t.extra.map(p=>"{"+partFields(p).map(([k,v])=>`${k}:${snbtValue(v)}`).join(",")+"}").join(",")}]`);return"{"+parts.join(",")+"}";}
+function textToJsonObject(t){const o={text:t.text,italic:!!t.italic};if(t.color!=null)o.color=t.color;if(t.bold!=null)o.bold=t.bold;if(t.underlined!=null)o.underlined=t.underlined;if(t.extra&&t.extra.length)o.extra=t.extra.map(p=>Object.fromEntries(partFields(p)));return o;}
+function isDynamicText(t){return!!t?.extra?.some(p=>p.score!=null||p.selector!=null);}
+const PLACEHOLDER_SRC=String.raw`\{(player|page|pages|page_index|page_name|menu|score:([^@}\s]+)(?:@([^}\s]+))?)\}`;
+function parsePlaceholders(text){const re=new RegExp(PLACEHOLDER_SRC,"g");const parts=[];let last=0,found=false;for(const m of text.matchAll(re)){found=true;const at=m.index??0;if(at>last)parts.push({text:text.slice(last,at)});const token=m[1];if(token==="player")parts.push({selector:"@s"});else if(token.startsWith("score:"))parts.push({score:{name:m[3]??"@s",objective:m[2]}});else parts.push({placeholder:token});last=at+m[0].length;}if(!found)return null;if(last<text.length)parts.push({text:text.slice(last)});return parts;}
+function isPlainRun(p){return p.score==null&&p.selector==null&&p.placeholder==null;}
+function sameStyle(a,b){return(a.color??null)===(b.color??null)&&(a.bold??null)===(b.bold??null)&&(a.italic??null)===(b.italic??null)&&(a.underlined??null)===(b.underlined??null);}
+function mergeRuns(parts){const out=[];for(const p of parts){const prev=out[out.length-1];if(prev&&isPlainRun(prev)&&isPlainRun(p)&&sameStyle(prev,p))out[out.length-1]={...prev,text:(prev.text??"")+(p.text??"")};else out.push({...p});}return out.filter(p=>!(isPlainRun(p)&&!p.text));}
+function resolveStaticText(t,ctx){if(!t.extra||!t.extra.some(p=>p.placeholder!=null))return t;const parts=t.extra.map(p=>{if(p.placeholder==null)return p;const value=ctx?ctx[p.placeholder]:undefined;if(value==null)return p;const{placeholder:_ph,...style}=p;return{...style,text:String(value)};});return{...t,extra:mergeRuns(parts)};}
+function loaderText(raw){if(raw==null)return null;if(typeof raw==="string"){const t=mkText(raw);const parts=parsePlaceholders(raw);if(parts){t.text="";t.extra=mergeRuns(parts);}return t;}if(typeof raw==="object"){const t=mkText(raw.text??"",{italic:!!raw.italic,color:raw.color??null,bold:raw.bold??null,underlined:raw.underlined??null});const extra=[];if(raw.score!=null){t.text="";extra.push({score:typeof raw.score==="string"?{name:"@s",objective:raw.score}:{name:String(raw.score.name??"@s"),objective:String(raw.score.objective)}});}else if(raw.selector!=null){t.text="";extra.push({selector:String(raw.selector)});}else{const parts=parsePlaceholders(t.text);if(parts){t.text="";extra.push(...parts);}}if(Array.isArray(raw.extra))for(const e of raw.extra){if(typeof e==="string"){const pr=parsePlaceholders(e);extra.push(...(pr??[{text:e}]));}else extra.push(...(function loaderPart(r){if(r==null)return[];if(typeof r==="string")return parsePlaceholders(r)??[{text:r}];const style={};if(r.color!=null)style.color=String(r.color);if(r.bold!=null)style.bold=!!r.bold;if(r.italic!=null)style.italic=!!r.italic;if(r.underlined!=null)style.underlined=!!r.underlined;let runs;if(r.score!=null)runs=[{score:typeof r.score==="string"?{name:"@s",objective:r.score}:{name:String(r.score.name??"@s"),objective:String(r.score.objective)}}];else if(r.selector!=null)runs=[{selector:String(r.selector)}];else{const tx=String(r.text??"");runs=parsePlaceholders(tx)??[{text:tx}];}return runs.map(rr=>({...style,...rr}));})(e));}if(extra.length)t.extra=mergeRuns(extra);return t;}throw new TypeError("Invalid text");}
+function loaderTextList(raw){if(!raw)return[];if(!Array.isArray(raw))throw new TypeError("lore must be list");return raw.map(loaderText).filter(Boolean);}
+
+function mkItemComponents(opts={}){const{custom_name=null,lore=[],custom_data={},max_stack_size=1,enchanted=false,custom_model_data=null,count=1}=opts;return{custom_name,lore,custom_data,max_stack_size,enchanted:!!enchanted,custom_model_data,count:Math.max(1,parseInt(count,10)||1)};}
+function valueToSnbt(v){if(typeof v==="boolean")return v?"1b":"0b";if(typeof v==="number")return Number.isInteger(v)?String(v):`${v}d`;if(typeof v==="string")return`"${escapeSnbtString(v)}"`;if(Array.isArray(v))return"["+v.map(valueToSnbt).join(",")+"]";if(v&&typeof v==="object")return dictToSnbt(v);throw new TypeError("Unsupported SNBT");}
+function dictToSnbt(d){return"{"+Object.entries(d).map(([k,v])=>`${k}:${valueToSnbt(v)}`).join(",")+"}";}
+function itemComponentsToSnbtSuffix(c){const parts=[];if(c.custom_name!=null)parts.push(`custom_name=${textToSnbt(c.custom_name)}`);if(c.lore&&c.lore.length)parts.push(`lore=[${c.lore.map(textToSnbt).join(",")}]`);if(c.custom_data&&Object.keys(c.custom_data).length)parts.push(`custom_data=${dictToSnbt(c.custom_data)}`);if(c.max_stack_size!==64)parts.push(`max_stack_size=${c.max_stack_size}`);if(c.enchanted)parts.push("enchantment_glint_override=true");if(c.custom_model_data!=null)parts.push(`custom_model_data=${parseInt(String(c.custom_model_data),10)}`);return parts.length?"["+parts.join(",")+"]":"";}
+function itemId(item){return item.includes(":")?item:`minecraft:${item}`;}
+function itemReplaceAt(target,slot,item,components){const suffix=itemComponentsToSnbtSuffix(components);const count=parseInt(String(components.count||1),10);return`item replace ${target} container.${slot} with ${itemId(item)}${suffix}${count!==1?` ${count}`:""}`;}
+function itemAirAt(target,slot){return`item replace ${target} container.${slot} with minecraft:air`;}
+
+const CONTAINER_TYPES={
+  chest_minecart:{kind:"entity",id:"chest_minecart",slots:27,label:"Chest minecart"},
+  hopper_minecart:{kind:"entity",id:"hopper_minecart",slots:5,label:"Hopper minecart"},
+  oak_chest_boat:{kind:"entity",id:"oak_chest_boat",slots:27,label:"Oak chest boat"},
+  chest:{kind:"block",id:"chest",slots:27,state:"type=single",label:"Chest (block)"},
+  large_chest:{kind:"block",id:"chest",slots:54,double:true,label:"Large chest (block)"},
+  barrel:{kind:"block",id:"barrel",slots:27,state:"facing=up",label:"Barrel (block)"},
+  hopper:{kind:"block",id:"hopper",slots:5,state:"enabled=false,facing=down",label:"Hopper (block)"},
+  shulker_box:{kind:"block",id:"shulker_box",slots:27,state:"facing=up",label:"Shulker box (block)"}
+};
+const DEFAULT_Y_OFFSET=1;
+function mkContainer(opts={}){const{type="chest_minecart",invulnerable=true,no_gravity=true,silent=true,glowing=false,custom_name_visible=false,persistence=true,y_offset=DEFAULT_Y_OFFSET,rotation_yaw=null,pos=null,facing="north"}=opts;return{type,invulnerable,no_gravity,silent,glowing,custom_name_visible,persistence,y_offset:Number(y_offset),rotation_yaw,pos,facing};}
+function containerSpec(c){return CONTAINER_TYPES[c.type]??{kind:"entity",id:c.type,slots:27,label:c.type};}
+function isBlockContainer(c){return containerSpec(c).kind==="block";}
+function containerEntityId(c){return`minecraft:${containerSpec(c).id}`;}
+function containerSlotCount(c){return containerSpec(c).slots;}
+function containerIsBoat(c){return c.type.endsWith("_chest_boat")||c.type.endsWith("_chest_raft")||c.type==="chest_boat";}
+const CCW={north:[-1,0,0],south:[1,0,0],east:[0,0,-1],west:[0,0,1]};
+function containerBlockPositions(c){const pos=c.pos??[0,64,0];const spec=containerSpec(c);if(!spec.double)return[pos];const d=CCW[c.facing]??CCW.north;return[pos,[pos[0]+d[0],pos[1]+d[1],pos[2]+d[2]]];}
+function posStr(p){return`${p[0]} ${p[1]} ${p[2]}`;}
+function relY(dy){const n=Math.round((Number(dy)||0)*10000)/10000;return n?`~ ~${String(n)} ~`:"~ ~ ~";}
+function containerSummonNbt(c,tags,customName=null){const tagList=tags.map(t=>`"${t}"`).join(",");const flags=[];if(c.invulnerable??true)flags.push("Invulnerable:1b");if(c.no_gravity??true)flags.push("NoGravity:1b");if(c.silent??true)flags.push("Silent:1b");if(c.glowing)flags.push("Glowing:1b");if(c.persistence??true)flags.push("PersistenceRequired:1b");if(c.type==="hopper_minecart")flags.push("Enabled:0b","TransferCooldown:2147483647");flags.push(`CustomNameVisible:${c.custom_name_visible?1:0}b`);if(customName)flags.push(`CustomName:{text:"${escapeSnbtString(customName)}",italic:false}`);flags.push(`Tags:[${tagList}]`);if(c.rotation_yaw!=null)flags.push(`Rotation:[${pyFloat(c.rotation_yaw)}f,0f]`);return"{"+flags.join(",")+"}";}
+
+const PID_OBJECTIVE="cg.pid";
+function obj(m,name){return`cg.${m.namespace}.${m.menu_id}.${name}`;}
+function menuFunctionPrefix(m){return`${m.namespace}:menu/${m.menu_id}`;}
+function menuCorePrefix(m){return`${m.namespace}:core/${m.menu_id}`;}
+function menuPagePrefix(m){return`${menuFunctionPrefix(m)}/page`;}
+function menuClickPrefix(m){return`${menuFunctionPrefix(m)}/click`;}
+function menuTag(m){return`${m.namespace}.${m.menu_id}`;}
+function meTag(m){return`${menuTag(m)}.me`;}
+function meSelector(m){return`@e[type=${containerEntityId(m.container)},tag=${menuTag(m)},tag=${meTag(m)},limit=1]`;}
+function slotTarget(m,slot){if(!isBlockContainer(m.container))return{target:`entity ${meSelector(m)}`,slot};const positions=containerBlockPositions(m.container);if(slot>=27&&positions.length>1)return{target:`block ${posStr(positions[1])}`,slot:slot-27};return{target:`block ${posStr(positions[0])}`,slot};}
+function placeCmd(m,slot,item,comps){const t=slotTarget(m,slot);return itemReplaceAt(t.target,t.slot,item,comps);}
+function nsFunctionsPath(m){return`data/${m.namespace}/function`;}
+function coreDirPath(m){return`${nsFunctionsPath(m)}/core/${m.menu_id}`;}
+function menuDirPath(m){return`${nsFunctionsPath(m)}/menu/${m.menu_id}`;}
+function pageDirPath(m){return`${menuDirPath(m)}/page`;}
+function clickDirPath(m){return`${menuDirPath(m)}/click`;}
+
+const NON_INTERACTIVE_KINDS=["label","separator","progress","indicator"];
+function isInteractive(w){return!NON_INTERACTIVE_KINDS.includes(w.kind);}
+function resolvedActionId(w){return w.action_id||`${w.kind}_${w.slot}`;}
+function occupiedSlots(w){if(w.kind==="progress"){const width=Math.max(1,w.progress_width||1);return Array.from({length:width},(_,i)=>w.slot+i);}return[w.slot];}
+function guiCustomData(w,cellSlot=null,pack=null,menuId=null){let wid=resolvedActionId(w);if(cellSlot!=null)wid=`${wid}_s${cellSlot}`;const data={widget:1,type:w.kind,id:wid};if(pack)data.pack=pack;if(menuId)data.menu=menuId;return{cg:data};}
+function widgetComponents(w,cellSlot=null,pack=null,menuId=null){return mkItemComponents({custom_name:w.name,lore:w.lore?w.lore.slice():[],custom_data:guiCustomData(w,cellSlot,pack,menuId),enchanted:!!w.enchanted,custom_model_data:w.custom_model_data??null,count:parseInt(String(w.count||1),10),max_stack_size:parseInt(String(w.max_stack_size||1),10)});}
+function stateComponents(w,pack,menuId,o){return mkItemComponents({custom_name:o.name,lore:o.lore.slice(),custom_data:guiCustomData(w,null,pack,menuId),enchanted:o.enchanted,custom_model_data:o.cmd});}
+function componentsForToggle(w,state,pack=null,menuId=null){const t=w.toggle;return state===0?[t.off_item,stateComponents(w,pack,menuId,{name:t.off_name,lore:t.off_lore,enchanted:t.off_enchanted,cmd:t.off_custom_model_data??w.custom_model_data})]:[t.on_item,stateComponents(w,pack,menuId,{name:t.on_name,lore:t.on_lore,enchanted:t.on_enchanted,cmd:t.on_custom_model_data??w.custom_model_data})];}
+function componentsForCycle(w,index,pack=null,menuId=null){const opts=w.cycle.options;const opt=opts[((index%opts.length)+opts.length)%opts.length];return[opt.item,stateComponents(w,pack,menuId,{name:opt.name,lore:opt.lore,enchanted:opt.enchanted,cmd:opt.custom_model_data})];}
+function componentsForRadio(w,selected,pack=null,menuId=null){const r=w.radio;return selected?[r.on_item,stateComponents(w,pack,menuId,{name:r.on_name,lore:r.on_lore,enchanted:r.on_enchanted,cmd:r.on_custom_model_data})]:[r.off_item,stateComponents(w,pack,menuId,{name:r.off_name,lore:r.off_lore,enchanted:r.off_enchanted,cmd:r.off_custom_model_data})];}
+function componentsForTab(w,active,pack=null,menuId=null){const t=w.tab;return active?[t.on_item,stateComponents(w,pack,menuId,{name:t.on_name||w.name,lore:t.on_lore.length?t.on_lore:w.lore,enchanted:t.on_enchanted,cmd:null})]:[t.off_item,stateComponents(w,pack,menuId,{name:t.off_name||w.name,lore:t.off_lore.length?t.off_lore:w.lore,enchanted:t.off_enchanted,cmd:null})];}
+function mkWidget(fields){return Object.assign({slot:0,kind:"button",item:"minecraft:stone",action_id:"",name:null,lore:[],enchanted:false,custom_model_data:null,count:1,max_stack_size:1,count_score:null,commands:[],functions:[],sound:null,success_message:null,condition:null,cooldown_ticks:0,costs:[],toggle:null,cycle:null,radio:null,tab:null,indicator:null,random:null,target_page:null,confirm_page:null,counter_score:null,counter_delta:1,counter_min:0,counter_max:64,counter_wrap:false,progress_score:null,progress_max:10,progress_width:5,progress_full_item:"minecraft:lime_stained_glass_pane",progress_empty_item:"minecraft:gray_stained_glass_pane",clickable:true,from_component:null,from_group:null,url:null,link_text:null},fields);}
+function mkSeparatorWidget(slot,item="minecraft:gray_stained_glass_pane"){return mkWidget({slot,kind:"separator",item,action_id:`separator_${slot}`,name:mkText(" ",{color:"dark_gray"}),clickable:false});}
+function allWidgets(m){const r=[];for(const p of m.pages)r.push(...p.widgets);return r;}
+function interactiveWidgets(m){return allWidgets(m).filter(isInteractive);}
+function customDataPredicate(fields,pack=null){const merged=pack?{...fields,pack}:fields;const inner=Object.entries(merged).map(([k,v])=>typeof v==="string"?`${k}:"${v}"`:`${k}:${v}`).join(",");return`*[custom_data~{cg:{${inner}}}]`;}
+function clearByTypeId(widgetType,widgetId,count=1,pack=null,menuId=null){const f={type:widgetType,id:widgetId};if(menuId)f.menu=menuId;const spec=customDataPredicate(f,pack);return count==null?`clear @s ${spec}`:`clear @s ${spec} ${count}`;}
+function clearByType(widgetType,pack=null){return`clear @s ${customDataPredicate({type:widgetType},pack)}`;}
+function clearAllWidgets(pack=null){return`clear @s ${customDataPredicate({widget:1},pack)}`;}
+
+function loaderCondition(raw){if(raw==null)return null;if(Array.isArray(raw))return loaderCondition({type:"all",conditions:raw});if(typeof raw!=="object")throw new TypeError("condition must be object");const ctype=raw.type;const VALID=["item_count_lt","item_count_gte","score","has_tag","gamemode","has_advancement","dimension","weather","all","any","not"];if(!VALID.includes(ctype))throw new Error(`Unknown condition: ${ctype}`);let children=[];if(ctype==="all"||ctype==="any"||ctype==="not"){const list=raw.conditions??(raw.condition!=null?[raw.condition]:[]);if(!Array.isArray(list)||!list.length)throw new Error(`${ctype} needs conditions`);if(ctype==="not"&&list.length!==1)throw new Error("not takes one child");children=list.map(c=>loaderCondition(c)).filter(Boolean);}return{type:ctype,item:raw.item??null,max_count:raw.max_count!=null?parseInt(raw.max_count,10):null,min_count:raw.min_count!=null?parseInt(raw.min_count,10):null,score:raw.score??null,matches:raw.matches!=null?String(raw.matches):null,tag:raw.tag??null,gamemode:raw.gamemode??null,advancement:raw.advancement??null,dimension:raw.dimension??null,weather:raw.weather??null,fail_message:loaderText(raw.fail_message),conditions:children};}
+function loaderCost(raw){if(typeof raw!=="object"||raw==null)throw new TypeError("cost must be object");if(!raw.item&&!raw.score)throw new Error("cost needs item and/or score");return{item:raw.item??null,count:parseInt(raw.count??1,10),score:raw.score??null,amount:parseInt(raw.amount??1,10),fail_message:loaderText(raw.fail_message)};}
+function loaderCosts(raw){const list=[];if(raw.cost!=null)list.push(raw.cost);if(Array.isArray(raw.costs))list.push(...raw.costs);else if(raw.costs!=null)list.push(raw.costs);return list.map(loaderCost);}
+
+function pageGate(menu,page){return`execute if score @s ${obj(menu,"page")} matches ${page.index} run`;}
+function clearContainerLines(menu){if(isBlockContainer(menu.container))return containerBlockPositions(menu.container).map(p=>`data remove block ${posStr(p)} Items`);return[`execute as ${meSelector(menu)} run data remove entity @s Items`];}
+function generateFillRouter(menu,out){const lines=["# Auto-generated – route to the current page","# Clear the container first"];if(!isBlockContainer(menu.container))lines.push(`function ${menuFunctionPrefix(menu)}/bind`);lines.push(...clearContainerLines(menu),"");for(const page of menu.pages)lines.push(`${pageGate(menu,page)} function ${menuPagePrefix(menu)}/${page.index}`);out.set(`${menuDirPath(menu)}/fill.mcfunction`,lines.join("\n")+"\n");}
+function textModifierFor(name,lore){const fns=[];if(name&&isDynamicText(name))fns.push({type:"minecraft:set_name",entity:"this",target:"custom_name",name:textToJsonObject(name)});if(lore.some(isDynamicText))fns.push({type:"minecraft:set_lore",entity:"this",mode:"replace_all",lore:lore.map(textToJsonObject)});if(!fns.length)return null;return fns.length===1?fns[0]:{type:"minecraft:sequence",functions:fns};}
+function registerTextModifier(ctx,mod,key){const json=JSON.stringify(mod,null,2)+"\n";const hit=ctx.textMods.get(json);if(hit)return hit.id;const base=key.toLowerCase().replace(/[^a-z0-9._-]/g,"_").slice(0,48)||"text";const id=`${ctx.menu.namespace}:cg/text/${ctx.menu.menu_id}/${base}_${hash8(json)}`;ctx.textMods.set(json,{id,json});return id;}
+function placeLines(ctx,slot,item,comps,prefix="",key="widget"){const name=comps.custom_name?resolveStaticText(comps.custom_name,ctx.page):null;const lore=(comps.lore??[]).map(l=>resolveStaticText(l,ctx.page));const t=slotTarget(ctx.menu,slot);const lines=[prefix+itemReplaceAt(t.target,t.slot,item,{...comps,custom_name:name,lore})];const mod=textModifierFor(name,lore);if(mod)lines.push(`${prefix}item modify ${t.target} container.${t.slot} ${registerTextModifier(ctx,mod,key)}`);return lines;}
+function countScoreLines(ctx,w,slot){if(!w.count_score)return[];const menu=ctx.menu;const t=slotTarget(menu,slot);const mod=`${menu.namespace}:cg/count_${safeName(w.count_score)}`;const comps64=widgetComponents(w,null,menu.namespace,menu.menu_id);comps64.count=64;comps64.max_stack_size=64;return[`execute if score @s ${w.count_score} matches 1..64 run item modify ${t.target} container.${t.slot} ${mod}`,...placeLines(ctx,slot,w.item,comps64,`execute if score @s ${w.count_score} matches 65.. run `,resolvedActionId(w))];}
+function emitStatic(ctx,w){const menu=ctx.menu;const comps=widgetComponents(w,null,menu.namespace,menu.menu_id);if(w.count_score)comps.max_stack_size=64;return[...placeLines(ctx,w.slot,w.item,comps,"",resolvedActionId(w)),...countScoreLines(ctx,w,w.slot)];}
+function emitToggle(ctx,w){const menu=ctx.menu;return[0,1].flatMap(state=>{const[item,comps]=componentsForToggle(w,state,menu.namespace,menu.menu_id);return placeLines(ctx,w.slot,item,comps,`execute if score @s ${w.toggle.score} matches ${state} run `,`${resolvedActionId(w)}_${state?"on":"off"}`);});}
+function emitCycle(ctx,w){const menu=ctx.menu;return w.cycle.options.flatMap((_,i)=>{const[item,comps]=componentsForCycle(w,i,menu.namespace,menu.menu_id);return placeLines(ctx,w.slot,item,comps,`execute if score @s ${w.cycle.score} matches ${i} run `,`${resolvedActionId(w)}_${i}`);});}
+function emitRadio(ctx,w){const menu=ctx.menu;const r=w.radio;return[false,true].flatMap(selected=>{const[item,comps]=componentsForRadio(w,selected,menu.namespace,menu.menu_id);return placeLines(ctx,w.slot,item,comps,`execute ${selected?"if":"unless"} score @s ${r.score} matches ${r.value} run `,`${resolvedActionId(w)}_${selected?"on":"off"}`);});}
+function emitTab(ctx,w){const menu=ctx.menu;return[false,true].flatMap(active=>{const[item,comps]=componentsForTab(w,active,menu.namespace,menu.menu_id);return placeLines(ctx,w.slot,item,comps,`execute ${active?"if":"unless"} score @s ${obj(menu,"page")} matches ${w.target_page} run `,`${resolvedActionId(w)}_${active?"on":"off"}`);});}
+function emitIndicator(ctx,w){const menu=ctx.menu;const ind=w.indicator;const aid=resolvedActionId(w);const lines=placeLines(ctx,w.slot,w.item,widgetComponents(w,null,menu.namespace,menu.menu_id),"",aid);ind.states.forEach((s,i)=>{const comps=mkItemComponents({custom_name:s.name??w.name,lore:s.lore.length?s.lore:w.lore,custom_data:guiCustomData(w,null,menu.namespace,menu.menu_id),enchanted:s.enchanted,custom_model_data:s.custom_model_data??w.custom_model_data});lines.push(...placeLines(ctx,w.slot,s.item??w.item,comps,`execute if score @s ${ind.score} matches ${s.matches} run `,`${aid}_state${i}`));});lines.push(...countScoreLines(ctx,w,w.slot));return lines;}
+function emitProgress(ctx,w){const menu=ctx.menu;const lines=[];const width=w.progress_width;const mx=w.progress_max;const aid=resolvedActionId(w);for(let i=0;i<width;i++){const slot=w.slot+i;const threshold=Math.floor((i*mx)/width);const mk=()=>mkItemComponents({custom_name:w.name||mkText(" "),lore:w.lore,custom_data:guiCustomData(w,slot,menu.namespace,menu.menu_id)});lines.push(...placeLines(ctx,slot,w.progress_empty_item,mk(),"",aid));lines.push(...placeLines(ctx,slot,w.progress_full_item,mk(),`execute if score @s ${w.progress_score} matches ${i===0?1:threshold+1}.. run `,aid));}return lines;}
+function pageOccupied(pageWidgets){const occ=new Set();for(const w of pageWidgets)for(const s of occupiedSlots(w))occ.add(s);return occ;}
+function generatePageFills(menu,out,ctx){const slots=containerSlotCount(menu.container);menu.pages.forEach((page,position)=>{ctx.page={page:position+1,pages:menu.pages.length,page_index:page.index,page_name:page.name,menu:menu.display_name};const lines=[`# Page ${page.index} – ${page.name}`,""];for(const cmd of page.on_enter||[])lines.push(String(cmd));if((page.on_enter||[]).length)lines.push("");for(const w of page.widgets){lines.push(`# slot ${w.slot}: ${resolvedActionId(w)} (${w.kind})`);if(w.kind==="toggle")lines.push(...emitToggle(ctx,w));else if(w.kind==="cycle")lines.push(...emitCycle(ctx,w));else if(w.kind==="radio")lines.push(...emitRadio(ctx,w));else if(w.kind==="tab")lines.push(...emitTab(ctx,w));else if(w.kind==="indicator")lines.push(...emitIndicator(ctx,w));else if(w.kind==="progress")lines.push(...emitProgress(ctx,w));else lines.push(...emitStatic(ctx,w));lines.push("");}const occupied=pageOccupied(page.widgets);const pads=[];for(let s=0;s<slots;s++)if(!occupied.has(s))pads.push(s);if(pads.length&&(menu.fill_empty??true)){const fillerItem=page.filler||menu.default_filler||"minecraft:gray_stained_glass_pane";lines.push("# Locked filler panes");for(const s of pads){const pad=mkSeparatorWidget(s,String(fillerItem));pad.action_id=`pad_${page.index}_${s}`;lines.push(...placeLines(ctx,s,pad.item,widgetComponents(pad,null,menu.namespace,menu.menu_id),"",pad.action_id));}lines.push("");}out.set(`${pageDirPath(menu)}/${page.index}.mcfunction`,lines.join("\n").replace(/\s+$/,"")+"\n");});ctx.page=null;}
+function generateTextModifiers(menu,out,ctx){for(const{id,json}of ctx.textMods.values()){const[ns,path]=id.split(":");out.set(`data/${ns}/item_modifier/${path}.json`,json);}void menu;}
+
+function tellrawLine(msg){return`tellraw @s [{"text":"[CG] ","color":"gray"},${JSON.stringify(textToJsonObject(msg))}]`;}
+function playsound(sound){return sound?[`playsound ${sound} master @s ~ ~ ~ 1 1`]:[];}
+function cdScore(actionId,menu=null){const safe=safeName(actionId);return menu?obj(menu,`cd_${safe}`):`cg_cd_${safe}`;}
+function cooldownGuard(menu,w){const ticks=parseInt(String(w.cooldown_ticks||0),10);if(ticks<=0)return[];const sc=cdScore(resolvedActionId(w),menu);const msg=mkText("Please wait…",{color:"red"});return[`# cooldown ${ticks}t`,`execute if score @s ${sc} matches 1.. run ${tellrawLine(msg)}`,`execute if score @s ${sc} matches 1.. run return 1`,""];}
+function cooldownArm(menu,w){const ticks=parseInt(String(w.cooldown_ticks||0),10);if(ticks<=0)return[];return[`scoreboard players set @s ${cdScore(resolvedActionId(w),menu)} ${ticks}`,""];}
+function costGuard(menu,w){if(!w.costs.length)return[];const tmp=obj(menu,"tmp");const lines=[`# cost check — all ${w.costs.length} cost(s) verified first`];for(const cost of w.costs){const fail=cost.fail_message||mkText("Not enough resources.",{color:"red"});if(cost.item){lines.push(`execute store result score @s ${tmp} run clear @s ${cost.item} 0`);lines.push(`execute if score @s ${tmp} matches ..${cost.count-1} run ${tellrawLine(fail)}`);lines.push(`execute if score @s ${tmp} matches ..${cost.count-1} run return 1`);}if(cost.score){lines.push(`execute unless score @s ${cost.score} matches ${cost.amount}.. run ${tellrawLine(fail)}`);lines.push(`execute unless score @s ${cost.score} matches ${cost.amount}.. run return 1`);}}lines.push("# all checks passed — deduct");for(const cost of w.costs){if(cost.item)lines.push(`clear @s ${cost.item} ${cost.count}`);if(cost.score)lines.push(`scoreboard players remove @s ${cost.score} ${cost.amount}`);}lines.push("");return lines;}
+function emitActions(w,prefix=""){const lines=[];for(const c of w.commands)lines.push(prefix+c);for(const fn of w.functions||[])lines.push(`${prefix}function ${fn}`);for(const s of playsound(w.sound))lines.push(prefix+s);return lines;}
+function lowerCondition(menu,cond,lines,depth=0){const tmp=obj(menu,"tmp");switch(cond.type){case"item_count_lt":lines.push(`execute store result score @s ${tmp} run clear @s ${cond.item} 0`);return{pre:"",test:`score @s ${tmp} matches ..${(cond.max_count??0)-1}`,negate:false};case"item_count_gte":lines.push(`execute store result score @s ${tmp} run clear @s ${cond.item} 0`);return{pre:"",test:`score @s ${tmp} matches ${cond.min_count??0}..`,negate:false};case"score":return{pre:"",test:`score @s ${cond.score} matches ${cond.matches}`,negate:false};case"has_tag":return{pre:"",test:`entity @s[tag=${cond.tag}]`,negate:false};case"gamemode":return{pre:"",test:`entity @s[gamemode=${cond.gamemode}]`,negate:false};case"has_advancement":return{pre:"",test:`entity @s[advancements={${cond.advancement??""}=true}]`,negate:false};case"dimension":return{pre:"at @s ",test:`dimension ${cond.dimension||"minecraft:overworld"}`,negate:false};case"weather":return{pre:"at @s ",test:`predicate ${menu.namespace}:cg/weather_${cond.weather||"clear"}`,negate:false};case"not":{const inner=lowerCondition(menu,cond.conditions[0],lines,depth);return{...inner,negate:!inner.negate};}case"all":case"any":{const sc=obj(menu,`cond${depth}`);const isAll=cond.type==="all";lines.push(`# ${cond.type} of ${cond.conditions.length} conditions -> ${sc}`);lines.push(`scoreboard players set @s ${sc} ${isAll?1:0}`);for(const child of cond.conditions){const sub=lowerCondition(menu,child,lines,depth+1);lines.push(isAll?`execute ${sub.pre}${sub.negate?"if":"unless"} ${sub.test} run scoreboard players set @s ${sc} 0`:`execute ${sub.pre}${sub.negate?"unless":"if"} ${sub.test} run scoreboard players set @s ${sc} 1`);}return{pre:"",test:`score @s ${sc} matches 1`,negate:false};}default:return{pre:"",test:"entity @s",negate:false};}}
+function describeCondition(c){switch(c.type){case"item_count_lt":return`fewer than ${c.max_count} × ${c.item}`;case"item_count_gte":return`at least ${c.min_count} × ${c.item}`;case"score":return`${c.score} matches ${c.matches}`;case"has_tag":return`has tag ${c.tag}`;case"gamemode":return`gamemode ${c.gamemode}`;case"has_advancement":return`has advancement ${c.advancement}`;case"dimension":return`in ${c.dimension}`;case"weather":return`weather ${c.weather??"clear"}`;case"not":return`not (${describeCondition(c.conditions[0])})`;case"all":return`all of [${c.conditions.map(describeCondition).join("; ")}]`;case"any":return`any of [${c.conditions.map(describeCondition).join("; ")}]`;default:return c.type;}}
+function handlerFor(menu,w){const aid=resolvedActionId(w);const lines=[`# Handler: ${aid} (${w.kind})`,`scoreboard players set @s ${obj(menu,"click")} 2`,""];if(w.kind!=="close"){lines.push(`scoreboard players set @s ${obj(menu,"menu_timer")} ${menu.timer_ticks}`,"");lines.push(...cooldownGuard(menu,w));}if(w.kind!=="close"&&w.condition){const fail=w.condition.fail_message||mkText("Condition failed.",{color:"red"});lines.push(`# condition: ${describeCondition(w.condition)}`);const sub=lowerCondition(menu,w.condition,lines);lines.push(`execute ${sub.pre}${sub.negate?"if":"unless"} ${sub.test} run ${tellrawLine(fail)}`);lines.push(`execute ${sub.pre}${sub.negate?"if":"unless"} ${sub.test} run return 1`,"");}if(w.kind!=="close")lines.push(...costGuard(menu,w),...cooldownArm(menu,w));const fill=`function ${menuFunctionPrefix(menu)}/fill`;switch(w.kind){case"close":{lines.push(...playsound(w.sound));lines.push(tellrawLine(w.success_message||mkText("Menu closed.",{color:"red"})));lines.push(`function ${menuFunctionPrefix(menu)}/close`);return lines;}case"nav":case"tab":{lines.push(...playsound(w.sound));lines.push(`scoreboard players set @s ${obj(menu,"page")} ${w.target_page}`,fill);if(w.success_message)lines.push(tellrawLine(w.success_message));return lines;}case"confirm":{lines.push(...playsound(w.sound));lines.push(`scoreboard players set @s ${obj(menu,"page")} ${w.confirm_page}`,fill);lines.push(tellrawLine(w.success_message||mkText("Confirm?",{color:"gold"})));return lines;}case"radio":{const r=w.radio;lines.push(...playsound(w.sound));lines.push(`scoreboard players set @s ${r.score} ${r.value}`);for(const c of r.on_commands)lines.push(c);lines.push("",tellrawLine(w.success_message||r.on_name),fill);return lines;}case"toggle":{const t=w.toggle;const tmp=obj(menu,"tmp");lines.push(...playsound(w.sound));lines.push(`execute if score @s ${t.score} matches 1 run scoreboard players set @s ${tmp} 1`,`execute if score @s ${t.score} matches 0 run scoreboard players set @s ${t.score} 1`,`execute if score @s ${tmp} matches 1 run scoreboard players set @s ${t.score} 0`,`scoreboard players reset @s ${tmp}`,"");for(const c of t.on_commands)lines.push(`execute if score @s ${t.score} matches 1 run ${c}`);for(const c of t.off_commands)lines.push(`execute if score @s ${t.score} matches 0 run ${c}`);lines.push("");lines.push(`execute if score @s ${t.score} matches 1 run ${tellrawLine(t.on_name)}`);lines.push(`execute if score @s ${t.score} matches 0 run ${tellrawLine(t.off_name)}`);lines.push(fill);return lines;}case"random":{const rewards=w.random.rewards;const total=rewards.reduce((s,r)=>s+r.weight,0);const rand=obj(menu,"rand");lines.push(...playsound(w.sound));lines.push(`execute store result score @s ${rand} run random value 0..${total-1}`,"");let lo=0;for(const r of rewards){const hi=lo+r.weight-1;const guard=`execute if score @s ${rand} matches ${lo}..${hi} run `;for(const c of r.commands)lines.push(guard+c);for(const fn of r.functions)lines.push(`${guard}function ${fn}`);if(r.message)lines.push(guard+tellrawLine(r.message));lo=hi+1;}lines.push("",`scoreboard players reset @s ${rand}`);if(w.success_message)lines.push(tellrawLine(w.success_message));lines.push(fill);return lines;}case"counter":{const s=w.counter_score;const d=w.counter_delta;const mn=w.counter_min;const mx=w.counter_max;lines.push(...playsound(w.sound));lines.push(d>=0?`scoreboard players add @s ${s} ${d}`:`scoreboard players remove @s ${s} ${Math.abs(d)}`);if(w.counter_wrap){lines.push(`execute if score @s ${s} matches ${mx+1}.. run scoreboard players set @s ${s} ${mn}`,`execute if score @s ${s} matches ..${mn-1} run scoreboard players set @s ${s} ${mx}`);}else{lines.push(`execute if score @s ${s} matches ${mx+1}.. run scoreboard players set @s ${s} ${mx}`,`execute if score @s ${s} matches ..${mn-1} run scoreboard players set @s ${s} ${mn}`);}lines.push(...emitActions(w));lines.push(`tellraw @s [{"text":"[CG] ","color":"gray"},{"text":"${s} = ","color":"yellow"},{"score":{"name":"@s","objective":"${s}"},"color":"gold"}]`,fill);return lines;}case"link":{lines.push(...playsound(w.sound));const lt=w.link_text||mkText("Click here to open",{color:"aqua"});const body=textToJsonObject(lt.text||lt.extra?.length?lt:{...lt,text:"Open link"});if(body.color==null)body.color="aqua";body.underlined=true;body.click_event={action:"open_url",url:w.url||""};lines.push(`tellraw @s [{"text":"[CG] ","color":"gray"},${JSON.stringify(body)}]`);if(w.success_message)lines.push(tellrawLine(w.success_message));lines.push(fill);return lines;}case"cycle":{const c=w.cycle;const n=c.options.length;lines.push(...playsound(w.sound));lines.push(`scoreboard players add @s ${c.score} 1`);lines.push(`execute if score @s ${c.score} matches ${n}.. run scoreboard players set @s ${c.score} ${c.wrap!==false?0:n-1}`);c.options.forEach((opt,i)=>{const guard=`execute if score @s ${c.score} matches ${i} run `;for(const cmd of opt.commands)lines.push(guard+cmd);for(const fn of opt.functions)lines.push(`${guard}function ${fn}`);});c.options.forEach((opt,i)=>lines.push(`execute if score @s ${c.score} matches ${i} run ${tellrawLine(opt.name||mkText(`Option ${i}`,{color:"yellow"}))}`));lines.push(fill);return lines;}default:{lines.push(...emitActions(w));if(w.success_message)lines.push(tellrawLine(w.success_message));lines.push(fill);return lines;}}}
+function generateHandlers(menu,out){const seen=new Set();for(const w of interactiveWidgets(menu)){const aid=resolvedActionId(w);if(seen.has(aid))continue;seen.add(aid);out.set(`${clickDirPath(menu)}/${aid}.mcfunction`,handlerFor(menu,w).join("\n").replace(/\s+$/,"")+"\n");}}
+
+function blockState(menu,half){const spec=containerSpec(menu.container);const f=menu.container.facing;if(spec.double)return`minecraft:chest[facing=${f},type=${half}]`;if(spec.id==="chest"||spec.id==="trapped_chest")return`minecraft:${spec.id}[facing=${f},type=single]`;return`minecraft:${spec.id}${spec.state?`[${spec.state}]`:""}`;}
+function blockPresenceTest(menu){const[p]=containerBlockPositions(menu.container);return`block ${posStr(p)} ${containerEntityId(menu.container)}`;}
+function generateBind(menu,out){if(isBlockContainer(menu.container))return;const e=containerEntityId(menu.container);out.set(`${menuDirPath(menu)}/bind.mcfunction`,["# Auto-generated — bind the executing player's own container",`execute unless score @s ${PID_OBJECTIVE} matches 1.. run return 0`,`scoreboard players operation #cur ${PID_OBJECTIVE} = @s ${PID_OBJECTIVE}`,`tag @e[type=${e},tag=${menuTag(menu)},tag=${meTag(menu)}] remove ${meTag(menu)}`,`execute as @e[type=${e},tag=${menuTag(menu)}] if score @s ${PID_OBJECTIVE} = #cur ${PID_OBJECTIVE} run tag @s add ${meTag(menu)}`,""].join("\n"));}
+function collectScores(m){const scores=["menu_timer","click","page","tmp","rand","opened"].map(n=>obj(m,n));let depth=0;function conditionDepth(c){if(!c)return 0;if(!["all","any","not"].includes(c.type))return 0;return 1+Math.max(0,...c.conditions.map(conditionDepth));}for(const w of allWidgets(m))depth=Math.max(depth,conditionDepth(w.condition));for(let d=0;d<depth;d++)scores.push(obj(m,`cond${d}`));for(const s of m.extra_scores)if(!scores.includes(s))scores.push(s);const add=s=>{if(s&&!scores.includes(s))scores.push(s);};for(const w of allWidgets(m)){add(w.toggle?.score);add(w.counter_score);add(w.progress_score);add(w.cycle?.score);add(w.radio?.score);add(w.indicator?.score);add(w.count_score);}return scores;}
+function generateLoad(menu,out){const lines=["# Auto-generated core load"];const scores=collectScores(menu).slice();for(const w of interactiveWidgets(menu)){if(parseInt(String(w.cooldown_ticks||0),10)>0){const sc=cdScore(resolvedActionId(w),menu);if(!scores.includes(sc))scores.push(sc);}}lines.push(`scoreboard objectives add ${PID_OBJECTIVE} dummy`);for(const score of scores)lines.push(`scoreboard objectives add ${score} dummy`);for(const k of["open","last","close"])lines.push(`scoreboard objectives add ${obj(menu,k)} trigger`);lines.push("","# /reload safety",`execute as @a[scores={${obj(menu,"menu_timer")}=1..}] at @s run function ${menuFunctionPrefix(menu)}/close`);if(isBlockContainer(menu.container)){lines.push("# kiosk block");lines.push(...blockClearLines(menu),...blockRemoveLines(menu));}else{const cart=`@e[type=${containerEntityId(menu.container)},tag=${menuTag(menu)}]`;lines.push("# orphaned containers",`execute as ${cart} run data modify entity @s Items set value []`,`kill ${cart}`);}lines.push("# stray GUI items",`execute as @a run ${clearAllWidgets(menu.namespace)}`,`kill @e[type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{cg:{widget:1,pack:"${menu.namespace}"}}}}}]`,"",`tellraw @a [{"text":"[CG] ","color":"gray"},{"text":"Loaded. /function ${menuFunctionPrefix(menu)}/open","color":"green"}]`,"");out.set(`${coreDirPath(menu)}/load.mcfunction`,lines.join("\n"));}
+function blockClearLines(menu){const lines=[];const positions=containerBlockPositions(menu.container);const perBlock=Math.min(27,containerSlotCount(menu.container));positions.forEach(p=>{for(let s=0;s<perBlock;s++)lines.push(`execute if ${blockPresenceTest(menu)} run ${itemAirAt(`block ${posStr(p)}`,s)}`);});return lines;}
+function blockRemoveLines(menu){return containerBlockPositions(menu.container).map(p=>`setblock ${posStr(p)} minecraft:air`);}
+function generateOpen(menu,out){const c=menu.container;const lines=["# Auto-generated open"];if(!isBlockContainer(c)){lines.push(`execute unless score @s ${PID_OBJECTIVE} matches 1.. run scoreboard players add #next ${PID_OBJECTIVE} 1`,`execute unless score @s ${PID_OBJECTIVE} matches 1.. run scoreboard players operation @s ${PID_OBJECTIVE} = #next ${PID_OBJECTIVE}`);}lines.push(`function ${menuFunctionPrefix(menu)}/close`,"");if(isBlockContainer(c)){const positions=containerBlockPositions(c);const spec=containerSpec(c);lines.push(`# Place the kiosk ${spec.label.toLowerCase()}`);if(spec.double){lines.push(`setblock ${posStr(positions[0])} ${blockState(menu,"right")}`,`setblock ${posStr(positions[1])} ${blockState(menu,"left")}`);}else{lines.push(`setblock ${posStr(positions[0])} ${blockState(menu,"single")}`);}}else{const nbt=containerSummonNbt(c,[`${menu.namespace}.menu`,menuTag(menu),`${menuTag(menu)}.new`],menu.display_name);const e=containerEntityId(c);lines.push(`summon ${e} ${relY(c.y_offset)} ${nbt}`,`scoreboard players operation @e[type=${e},tag=${menuTag(menu)}.new] ${PID_OBJECTIVE} = @s ${PID_OBJECTIVE}`,`tag @e[type=${e},tag=${menuTag(menu)}.new] remove ${menuTag(menu)}.new`);}lines.push("",`scoreboard players set @s ${obj(menu,"page")} 0`);for(const cmd of menu.on_open||[])lines.push(String(cmd));if((menu.on_open||[]).length)lines.push("");const inited=new Set();for(const w of allWidgets(menu)){for(const sc of[w.toggle?.score,w.counter_score,w.progress_score,w.cycle?.score,w.radio?.score,w.indicator?.score,w.count_score]){if(!sc||inited.has(sc))continue;inited.add(sc);lines.push(`execute unless score @s ${sc} matches 0.. run scoreboard players set @s ${sc} 0`);}}const hint=isBlockContainer(c)?`Menu ready — open the ${containerSpec(c).label.toLowerCase().replace(" (block)","")} at ${posStr(containerBlockPositions(c)[0])}, then click buttons.`:containerIsBoat(c)?"Menu opened. SNEAK + right-click the boat to open it, then click buttons.":"Menu opened. Right-click the cart, then click buttons.";lines.push(`function ${menuFunctionPrefix(menu)}/fill`,`scoreboard players set @s ${obj(menu,"menu_timer")} ${menu.timer_ticks}`,"",`scoreboard players set @s ${obj(menu,"opened")} 1`,"",`tellraw @s [{"text":"[CG] ","color":"gray"},{"text":"${hint}","color":"yellow"}]`,`tellraw @s [{"text":"[CG] ","color":"gray"},{"text":"Tip: /trigger ${obj(menu,"close")} closes instantly, /trigger ${obj(menu,"last")} reopens.","color":"gray","italic":true}]`,"");out.set(`${menuDirPath(menu)}/open.mcfunction`,lines.join("\n"));}
+function generateClose(menu,out){const lines=["# Auto-generated close","# Empty slots first so nothing can drop"];if(isBlockContainer(menu.container)){lines.push(`scoreboard players reset @s ${obj(menu,"menu_timer")}`,`scoreboard players reset @s ${obj(menu,"page")}`);lines.push(clearAllWidgets(menu.namespace));lines.push("# The kiosk is shared — only take it down when nobody else has it open");const nobody=`execute unless entity @a[scores={${obj(menu,"menu_timer")}=1..}] run `;for(const l of blockClearLines(menu))lines.push(nobody+l);for(const l of blockRemoveLines(menu))lines.push(nobody+l);}else{lines.push(`function ${menuFunctionPrefix(menu)}/bind`);for(let slot=0;slot<containerSlotCount(menu.container);slot++){lines.push(`execute as ${meSelector(menu)} run ${itemAirAt("entity @s",slot)}`);}lines.push(`kill ${meSelector(menu)}`,clearAllWidgets(menu.namespace),`scoreboard players reset @s ${obj(menu,"menu_timer")}`,`scoreboard players reset @s ${obj(menu,"page")}`);}for(const cmd of menu.on_close||[])lines.push(String(cmd));lines.push("");out.set(`${menuDirPath(menu)}/close.mcfunction`,lines.join("\n"));}
+const WEATHER_PREDICATE_FIELDS={clear:{raining:false,thundering:false},rain:{raining:true,thundering:false},thunder:{raining:true,thundering:true}};
+function walkConditions(c,fn){if(!c)return;fn(c);for(const child of c.conditions)walkConditions(child,fn);}
+function generateWeatherPredicates(menu,out){const used=new Set();for(const w of allWidgets(menu))walkConditions(w.condition,c=>c.type==="weather"&&used.add(c.weather||"clear"));for(const wx of[...used].sort()){out.set(`data/${menu.namespace}/predicate/cg/weather_${wx}.json`,JSON.stringify({condition:"minecraft:weather_check",...WEATHER_PREDICATE_FIELDS[wx]},null,2)+"\n");}}
+function generateItemModifiers(menu,out){const used=new Set();for(const w of allWidgets(menu))if(w.count_score)used.add(w.count_score);for(const s of[...used].sort()){out.set(`data/${menu.namespace}/item_modifier/cg/count_${safeName(s)}.json`,JSON.stringify({type:"minecraft:set_count",count:{type:"minecraft:score",target:"this",score:s},add:false},null,2)+"\n");}}
+function generateTriggers(menu,out){const openFn=`function ${menuFunctionPrefix(menu)}/open`;const closeFn=`function ${menuFunctionPrefix(menu)}/close`;const g='{"text":"[CG] ","color":"gray"}';out.set(`${coreDirPath(menu)}/open_trigger.mcfunction`,["# Auto-generated — /trigger",`scoreboard players set @s ${obj(menu,"open")} 0`,`scoreboard players enable @s ${obj(menu,"open")}`,openFn,""].join("\n"));out.set(`${coreDirPath(menu)}/last_trigger.mcfunction`,["# Auto-generated — reopen the last menu",`scoreboard players set @s ${obj(menu,"last")} 0`,`scoreboard players enable @s ${obj(menu,"last")}`,`execute unless score @s ${obj(menu,"opened")} matches 1.. run tellraw @s [${g},{"text":"You have not opened this menu yet.","color":"red"}]`,`execute unless score @s ${obj(menu,"opened")} matches 1.. run return 0`,openFn,""].join("\n"));out.set(`${coreDirPath(menu)}/close_trigger.mcfunction`,["# Auto-generated — instant self-close",`scoreboard players set @s ${obj(menu,"close")} 0`,`scoreboard players enable @s ${obj(menu,"close")}`,`execute unless score @s ${obj(menu,"menu_timer")} matches 1.. run tellraw @s [${g},{"text":"No open menu to close.","color":"red"}]`,`execute unless score @s ${obj(menu,"menu_timer")} matches 1.. run return 0`,closeFn,""].join("\n"));out.set(`${coreDirPath(menu)}/close_all.mcfunction`,["# Auto-generated — closes every open menu",`execute as @a[scores={${obj(menu,"menu_timer")}=1..}] at @s run ${closeFn}`,""].join("\n"));}
+function generateTags(menu,out){out.set(`data/minecraft/tags/function/load.json`,JSON.stringify({values:[`${menuCorePrefix(menu)}/load`]},null,2)+"\n");out.set(`data/minecraft/tags/function/tick.json`,JSON.stringify({values:[`${menuCorePrefix(menu)}/tick`]},null,2)+"\n");}
+function generatePackMcmeta(out,description){const data={pack:{description,min_format:122,max_format:122}};const json=JSON.stringify(data,null,2).replace(/[\u0080-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));out.set(`pack.mcmeta`,json+"\n");}
+
+const VACUUM_TYPES=["label","separator","progress","indicator"];
+function slotOccurrences(menu){const m=new Map();for(const page of menu.pages){for(const w of page.widgets){if(!isInteractive(w))continue;const aid=resolvedActionId(w);if(!m.has(aid))m.set(aid,[]);m.get(aid).push({page:page.index,slot:w.slot,kind:w.kind});}}return m;}
+function generatePlayerTick(menu,out){const click=obj(menu,"click");const page=obj(menu,"page");const timer=obj(menu,"menu_timer");const closeFn=`function ${menuFunctionPrefix(menu)}/close`;const block=isBlockContainer(menu.container);const lines=["# Auto-generated — runs every tick AS and AT each player who has this menu open",""];if(block){lines.push("# Kiosk presence + reach",`execute unless ${blockPresenceTest(menu)} run ${closeFn}`);const[p]=containerBlockPositions(menu.container);lines.push(`execute positioned ${posStr(p)} unless entity @s[distance=..${pyFloat(menu.distance_close)}] run ${closeFn}`);}else{lines.push(`function ${menuFunctionPrefix(menu)}/bind`);if(menu.follow){lines.push("# Follow",`tp ${meSelector(menu)} ${relY(menu.container.y_offset)}`);}else{lines.push("# Not following",`execute unless entity @e[type=${containerEntityId(menu.container)},tag=${menuTag(menu)},tag=${meTag(menu)},distance=..${pyFloat(menu.distance_close)},limit=1] run ${closeFn}`);}lines.push(`execute unless entity ${meSelector(menu)} run ${closeFn}`);}lines.push(`execute unless score @s ${timer} matches 1.. run return 0`,"");lines.push(`# Click detection`,`scoreboard players set @s ${click} 0`,"");const occ=slotOccurrences(menu);const det=menu.click_detection;if(det.includes("shift")){lines.push("# [shift]");for(const[aid,places]of occ){const handler=`${menuClickPrefix(menu)}/${aid}`;lines.push(`execute if score @s ${click} matches 0 store success score @s ${click} run ${clearByTypeId(places[0].kind,aid,1,menu.namespace,menu.menu_id)}`,`execute if score @s ${click} matches 1 run function ${handler}`);}lines.push("");}if(det.includes("left")){lines.push("# [left]");for(const[aid,places]of occ){const handler=`${menuClickPrefix(menu)}/${aid}`;const pred=customDataPredicate({id:aid,menu:menu.menu_id},menu.namespace);for(const p of places){const t=slotTarget(menu,p.slot);lines.push(`execute if score @s ${click} matches 0 if score @s ${page} matches ${p.page} unless items ${t.target} container.${t.slot} ${pred} run function ${handler}`);}}lines.push("");}lines.push("# Vacuum GUI items");const presentKinds=new Set(allWidgets(menu).map(w=>w.kind));presentKinds.add("separator");for(const kind of VACUUM_TYPES)if(presentKinds.has(kind))lines.push(clearByType(kind,menu.namespace));lines.push(clearAllWidgets(menu.namespace),"","# Restore the layout",`function ${menuFunctionPrefix(menu)}/fill`,"");out.set(`${menuDirPath(menu)}/player_tick.mcfunction`,lines.join("\n"));}
+function generateDrop(menu,out){if(!menu.click_detection.includes("drop"))return;const click=obj(menu,"click");const timer=obj(menu,"menu_timer");const owner=`${menuTag(menu)}.thrower`;const lines=["# Auto-generated — runs AS a dropped GUI item",`data modify storage ${menu.namespace}:cg drop.thrower set from entity @s Thrower`,`execute as @a[scores={${timer}=1..,${click}=0}] run function ${menuFunctionPrefix(menu)}/drop_match`];for(const[aid,places]of slotOccurrences(menu)){const pred=customDataPredicate({type:places[0].kind,id:aid,menu:menu.menu_id},menu.namespace);lines.push(`execute if items entity @s contents ${pred} as @a[tag=${owner},limit=1] at @s run function ${menuClickPrefix(menu)}/${aid}`);}lines.push(`tag @a remove ${owner}`,"kill @s","");out.set(`${menuDirPath(menu)}/drop.mcfunction`,lines.join("\n"));out.set(`${menuDirPath(menu)}/drop_match.mcfunction`,["# Auto-generated — match thrower UUID",`data modify storage ${menu.namespace}:cg drop.me set from entity @s UUID`,`execute store success score #uuid_match ${obj(menu,"tmp")} run data modify storage ${menu.namespace}:cg drop.me set from storage ${menu.namespace}:cg drop.thrower`,`execute if score #uuid_match ${obj(menu,"tmp")} matches 0 run tag @s add ${owner}`,""].join("\n"));}
+function generateTick(menu,out){const timer=obj(menu,"menu_timer");const lines=["# Auto-generated core tick","# Timer",`execute as @a[scores={${timer}=1..}] run scoreboard players remove @s ${timer} 1`,`execute as @a[scores={${timer}=0}] at @s run function ${menuFunctionPrefix(menu)}/close`,"","# Player triggers",`scoreboard players enable @a ${obj(menu,"open")}`,`scoreboard players enable @a ${obj(menu,"last")}`,`scoreboard players enable @a ${obj(menu,"close")}`,`execute as @a[scores={${obj(menu,"open")}=1..}] at @s run function ${menuCorePrefix(menu)}/open_trigger`,`execute as @a[scores={${obj(menu,"last")}=1..}] at @s run function ${menuCorePrefix(menu)}/last_trigger`,`execute as @a[scores={${obj(menu,"close")}=1..}] at @s run function ${menuCorePrefix(menu)}/close_trigger`,""];const cdScores=[];for(const w of interactiveWidgets(menu)){if(parseInt(String(w.cooldown_ticks||0),10)>0){const sc=cdScore(resolvedActionId(w),menu);if(!cdScores.includes(sc))cdScores.push(sc);}}if(cdScores.length){lines.push("# Cooldown tick-down");for(const sc of cdScores)lines.push(`execute as @a[scores={${sc}=1..}] run scoreboard players remove @s ${sc} 1`);lines.push("");}const whileOn=allWidgets(menu).filter(w=>w.toggle&&w.toggle.tick_while_on.length);if(whileOn.length){lines.push("# tick_while_on");for(const w of whileOn)for(const cmd of w.toggle.tick_while_on)lines.push(`execute as @a[scores={${w.toggle.score}=1}] at @s run ${cmd}`);lines.push("");}lines.push("# Per-player work",`execute as @a[scores={${timer}=1..}] at @s run function ${menuFunctionPrefix(menu)}/player_tick`,"");if(menu.click_detection.includes("drop")){lines.push("# [drop]",`execute as @e[type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{cg:{widget:1,pack:"${menu.namespace}",menu:"${menu.menu_id}"}}}}}] at @s run function ${menuFunctionPrefix(menu)}/drop`,"");}lines.push("# Kill any dropped GUI items",`kill @e[type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{cg:{widget:1,pack:"${menu.namespace}"}}}}}]`,"");out.set(`${coreDirPath(menu)}/tick.mcfunction`,lines.join("\n"));}
+
+function generateDatapack(menu){const out=new Map();generateLoad(menu,out);generateBind(menu,out);generateOpen(menu,out);generateClose(menu,out);generateFillRouter(menu,out);const fillCtx={menu,page:null,textMods:new Map()};generatePageFills(menu,out,fillCtx);generateTextModifiers(menu,out,fillCtx);generateHandlers(menu,out);generateWeatherPredicates(menu,out);generateItemModifiers(menu,out);generateTriggers(menu,out);generatePlayerTick(menu,out);generateDrop(menu,out);generateTick(menu,out);generateTags(menu,out);generatePackMcmeta(out,menu.pack_description||`${menu.display_name} (Chest GUI Generator)`);return out;}
+
+/* ═══════════════════════════════════════════════════════════════
+   UI
+   ═══════════════════════════════════════════════════════════════ */
+const $=id=>document.getElementById(id);
+const ITEMS="stone,diamond,emerald,gold_ingot,iron_ingot,netherite_ingot,apple,golden_apple,bread,cooked_beef,compass,clock,book,writable_book,ender_pearl,ender_chest,chest,barrier,arrow,bow,diamond_sword,diamond_pickaxe,nether_star,totem_of_undying,experience_bottle,paper,name_tag,oak_sign,lime_dye,red_dye,black_stained_glass_pane,gray_stained_glass_pane,white_stained_glass_pane,light_blue_stained_glass_pane,red_stained_glass_pane".split(",");
+$("items").innerHTML=ITEMS.map(i=>`<option value="minecraft:${i}">`).join("");
+
+let pages=[{index:0,name:"Page 0",widgets:[]}];
+let curPage=0;
+let sel=null;
+let curFile="";
+let cache={};
+
+function slotsForPage(){return pages[curPage]?.widgets||[];}
+function getSlot(i){return slotsForPage().find(w=>w.slot===i);}
+function setSlot(i,w){const arr=pages[curPage].widgets;const idx=arr.findIndex(x=>x.slot===i);if(w){if(idx>=0)arr[idx]=w;else arr.push(w);}else if(idx>=0)arr.splice(idx,1);}
+
+function renderPageTabs(){
+  $("pageTabs").innerHTML=pages.map((p,i)=>`<button data-p="${i}" class="${i===curPage?"a":""}">${p.name||("Sayfa "+i)}</button>`).join("");
+}
 function renderGrid(){
- var rows=+$("rows").value,h="";
- for(var i=0;i<rows*9;i++){var s=slots[i];
-  h+='<div class="s'+(s?' on':'')+(sel===i?' sel':'')+'" data-i="'+i+'" style="'+(s?'color:'+s.color:'')+'">'+(s?esc(s.item.replace("minecraft:","").slice(0,12))+(s.count>1?'<small>x'+s.count+'</small>':''):'<small>'+i+'</small>')+'</div>'}
- $("grid").innerHTML=h}
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function readForm(){
- if(sel===null)return;
- var it=$("item").value.trim();
- if(!it){delete slots[sel];return}
- slots[sel]={slot:sel,item:itemId(it),count:Math.max(1,Math.min(99,+$("count").value||1)),role:$("role").value,name:$("name").value,color:$("color").value,lore:$("lore").value.split("\n").filter(Boolean),act:$("act").value,msg:$("msg").value,cmds:$("cmds").value,glint:$("glint").checked}}
+  const ctype=$("ctype").value;
+  const slots=CONTAINER_TYPES[ctype]?.slots||27;
+  let h="";
+  for(let i=0;i<slots;i++){
+    const s=getSlot(i);
+    h+=`<div class="s${s?" on":""}${sel===i?" sel":""}" data-i="${i}" style="${s&&s.name?.color?`color:${s.name.color}`:""}">${s?(s.item||"").replace("minecraft:","").slice(0,10)+(s.count>1?`<small>x${s.count}</small>`:""):`<small>${i}</small>`}</div>`;
+  }
+  $("grid").innerHTML=h;
+}
+function extraFieldsFor(kind){
+  let html="";
+  if(kind==="nav"||kind==="tab")html+=`<label>Target Page</label><input id="target_page" type="number" value="0">`;
+  if(kind==="confirm")html+=`<label>Confirm Page</label><input id="confirm_page" type="number" value="0">`;
+  if(kind==="toggle")html+=`<label>Toggle Score</label><input id="t_score" value="my_toggle"><label>Off Item</label><input id="t_off" value="minecraft:redstone_lamp"><label>On Item</label><input id="t_on" value="minecraft:redstone_block"><label>Off Name</label><input id="t_offn" value="Kapalı"><label>On Name</label><input id="t_onn" value="Açık">`;
+  if(kind==="counter")html+=`<label>Counter Score</label><input id="c_score" value="my_counter"><label>Delta</label><input id="c_delta" type="number" value="1"><label>Min</label><input id="c_min" type="number" value="0"><label>Max</label><input id="c_max" type="number" value="64"><div class="chk"><input type="checkbox" id="c_wrap"><span>Wrap</span></div>`;
+  if(kind==="progress")html+=`<label>Progress Score</label><input id="p_score" value="my_progress"><label>Max</label><input id="p_max" type="number" value="10"><label>Width</label><input id="p_width" type="number" value="5"><label>Full Item</label><input id="p_full" value="minecraft:lime_stained_glass_pane"><label>Empty Item</label><input id="p_empty" value="minecraft:gray_stained_glass_pane">`;
+  if(kind==="link")html+=`<label>URL</label><input id="url" placeholder="https://...">`;
+  if(kind==="cycle")html+=`<label>Cycle Score</label><input id="cy_score" value="my_cycle"><label>Options (JSON array)</label><textarea id="cy_opts" placeholder='[{"item":"minecraft:stone","name":"Taş"},{"item":"minecraft:dirt","name":"Toprak"}]'></textarea>`;
+  if(kind==="radio")html+=`<label>Radio Score</label><input id="r_score" value="my_radio"><label>Value</label><input id="r_val" type="number" value="0"><label>Off Item</label><input id="r_off" value="minecraft:gray_dye"><label>On Item</label><input id="r_on" value="minecraft:lime_dye"><label>Off Name</label><input id="r_offn" value="Seçili değil"><label>On Name</label><input id="r_onn" value="Seçili">`;
+  if(kind==="indicator")html+=`<label>Indicator Score</label><input id="i_score" value="my_ind"><label>States (JSON)</label><textarea id="i_states" placeholder='[{"matches":"..0","item":"minecraft:red_wool","name":"Düşük"},{"matches":"1..","item":"minecraft:lime_wool","name":"Yüksek"}]'></textarea>`;
+  if(kind==="random")html+=`<label>Rewards (JSON)</label><textarea id="rand_rew" placeholder='[{"weight":1,"commands":["say win"],"message":"Kazandın!"}]'></textarea>`;
+  $("extraFields").innerHTML=html;
+}
 function loadForm(){
- var s=slots[sel]||{item:"",count:1,role:"button",name:"",color:"#ffffff",lore:[],act:"none",msg:"",cmds:"",glint:false};
- $("sn").textContent=sel===null?"-":"#"+sel;
- $("item").value=s.item;$("count").value=s.count;$("role").value=s.role;$("name").value=s.name;$("color").value=s.color;$("lore").value=s.lore.join("\n");$("act").value=s.act;$("msg").value=s.msg;$("cmds").value=s.cmds;$("glint").checked=s.glint}
+  const s=getSlot(sel)||{slot:sel,kind:"button",item:"",count:1,name:null,lore:[],enchanted:false,action_id:"",commands:[],functions:[],clickable:true,cooldown_ticks:0};
+  $("sn").textContent=sel===null?"-":"#"+sel;
+  $("kind").value=s.kind||"button";
+  $("item").value=s.item||"";
+  $("count").value=s.count||1;
+  $("aid").value=s.action_id||"";
+  $("name").value=s.name?.text||"";
+  $("color").value=s.name?.color||"#ffffff";
+  $("lore").value=(s.lore||[]).map(l=>l.text||"").join("\n");
+  $("glint").checked=!!s.enchanted;
+  $("clickable").checked=s.clickable!==false;
+  $("cmds").value=(s.commands||[]).join("\n");
+  $("fns").value=(s.functions||[]).join("\n");
+  $("sound").value=s.sound||"";
+  $("smsg").value=s.success_message?.text||"";
+  $("cd").value=s.cooldown_ticks||0;
+  $("cond").value=s.condition?JSON.stringify(s.condition,null,0):"";
+  $("costs").value=s.costs?.length?JSON.stringify(s.costs):"";
+  extraFieldsFor(s.kind);
+  if(s.kind==="nav"||s.kind==="tab")if($("target_page"))$("target_page").value=s.target_page??0;
+  if(s.kind==="confirm")if($("confirm_page"))$("confirm_page").value=s.confirm_page??0;
+  if(s.kind==="toggle"&&s.toggle){if($("t_score"))$("t_score").value=s.toggle.score;if($("t_off"))$("t_off").value=s.toggle.off_item;if($("t_on"))$("t_on").value=s.toggle.on_item;if($("t_offn"))$("t_offn").value=s.toggle.off_name?.text||"";if($("t_onn"))$("t_onn").value=s.toggle.on_name?.text||"";}
+  if(s.kind==="counter"){if($("c_score"))$("c_score").value=s.counter_score||"";if($("c_delta"))$("c_delta").value=s.counter_delta;if($("c_min"))$("c_min").value=s.counter_min;if($("c_max"))$("c_max").value=s.counter_max;if($("c_wrap"))$("c_wrap").checked=!!s.counter_wrap;}
+  if(s.kind==="progress"){if($("p_score"))$("p_score").value=s.progress_score||"";if($("p_max"))$("p_max").value=s.progress_max;if($("p_width"))$("p_width").value=s.progress_width;if($("p_full"))$("p_full").value=s.progress_full_item;if($("p_empty"))$("p_empty").value=s.progress_empty_item;}
+  if(s.kind==="link")if($("url"))$("url").value=s.url||"";
+  if(s.kind==="cycle"&&s.cycle){if($("cy_score"))$("cy_score").value=s.cycle.score;if($("cy_opts"))$("cy_opts").value=JSON.stringify(s.cycle.options.map(o=>({item:o.item,name:o.name?.text||"",lore:(o.lore||[]).map(l=>l.text)})));}
+  if(s.kind==="radio"&&s.radio){if($("r_score"))$("r_score").value=s.radio.score;if($("r_val"))$("r_val").value=s.radio.value;if($("r_off"))$("r_off").value=s.radio.off_item;if($("r_on"))$("r_on").value=s.radio.on_item;if($("r_offn"))$("r_offn").value=s.radio.off_name?.text||"";if($("r_onn"))$("r_onn").value=s.radio.on_name?.text||"";}
+  if(s.kind==="indicator"&&s.indicator){if($("i_score"))$("i_score").value=s.indicator.score;if($("i_states"))$("i_states").value=JSON.stringify(s.indicator.states.map(st=>({matches:st.matches,item:st.item,name:st.name?.text})));}
+  if(s.kind==="random"&&s.random)if($("rand_rew"))$("rand_rew").value=JSON.stringify(s.random.rewards);
+}
+function readForm(){
+  if(sel===null)return;
+  const kind=$("kind").value;
+  const it=$("item").value.trim();
+  if(!it&&kind!=="progress"){setSlot(sel,null);return;}
+  const nameTxt=$("name").value;
+  const w=mkWidget({
+    slot:sel,
+    kind,
+    item:it||"minecraft:stone",
+    action_id:$("aid").value.trim(),
+    name:nameTxt?mkText(nameTxt,{color:$("color").value}):null,
+    lore:$("lore").value.split("\n").filter(Boolean).map(l=>mkText(l,{color:"#AAAAAA"})),
+    enchanted:$("glint").checked,
+    count:Math.max(1,+$("count").value||1),
+    commands:$("cmds").value.split("\n").map(c=>c.trim()).filter(Boolean),
+    functions:$("fns").value.split("\n").map(c=>c.trim()).filter(Boolean),
+    sound:$("sound").value.trim()||null,
+    success_message:$("smsg").value.trim()?mkText($("smsg").value.trim()):null,
+    cooldown_ticks:+$("cd").value||0,
+    clickable:$("clickable").checked,
+  });
+  try{if($("cond").value.trim())w.condition=loaderCondition(JSON.parse($("cond").value));}catch(e){}
+  try{if($("costs").value.trim())w.costs=JSON.parse($("costs").value).map(loaderCost);}catch(e){}
+  if(kind==="nav"||kind==="tab")w.target_page=+$("target_page")?.value||0;
+  if(kind==="confirm")w.confirm_page=+$("confirm_page")?.value||0;
+  if(kind==="toggle"){
+    w.toggle={
+      score:$("t_score")?.value||"toggle",
+      off_item:$("t_off")?.value||"minecraft:stone",
+      on_item:$("t_on")?.value||"minecraft:stone",
+      off_name:mkText($("t_offn")?.value||"Off"),
+      on_name:mkText($("t_onn")?.value||"On"),
+      off_lore:[],on_lore:[],on_commands:[],off_commands:[],tick_while_on:[],
+      off_enchanted:false,on_enchanted:true,off_custom_model_data:null,on_custom_model_data:null
+    };
+    if(!w.item||w.item==="minecraft:stone")w.item=w.toggle.off_item;
+    if(!w.name)w.name=w.toggle.off_name;
+  }
+  if(kind==="counter"){
+    w.counter_score=$("c_score")?.value||"counter";
+    w.counter_delta=+$("c_delta")?.value||1;
+    w.counter_min=+$("c_min")?.value||0;
+    w.counter_max=+$("c_max")?.value||64;
+    w.counter_wrap=!!$("c_wrap")?.checked;
+  }
+  if(kind==="progress"){
+    w.progress_score=$("p_score")?.value||"progress";
+    w.progress_max=+$("p_max")?.value||10;
+    w.progress_width=+$("p_width")?.value||5;
+    w.progress_full_item=$("p_full")?.value||"minecraft:lime_stained_glass_pane";
+    w.progress_empty_item=$("p_empty")?.value||"minecraft:gray_stained_glass_pane";
+  }
+  if(kind==="link"){w.url=$("url")?.value||"";if(!w.name)w.name=mkText("Open Link",{color:"aqua"});}
+  if(kind==="cycle"){
+    try{
+      const opts=JSON.parse($("cy_opts")?.value||"[]");
+      w.cycle={score:$("cy_score")?.value||"cycle",wrap:true,options:opts.map(o=>({item:o.item,name:mkText(o.name||""),lore:(o.lore||[]).map(l=>mkText(l)),commands:[],functions:[],enchanted:false,custom_model_data:null}))};
+      if(w.cycle.options[0]){if(!w.item||w.item==="minecraft:stone")w.item=w.cycle.options[0].item;if(!w.name)w.name=w.cycle.options[0].name;}
+    }catch(e){}
+  }
+  if(kind==="radio"){
+    w.radio={
+      score:$("r_score")?.value||"radio",value:+$("r_val")?.value||0,
+      off_item:$("r_off")?.value||"minecraft:gray_dye",on_item:$("r_on")?.value||"minecraft:lime_dye",
+      off_name:mkText($("r_offn")?.value||"Off"),on_name:mkText($("r_onn")?.value||"On"),
+      off_lore:[],on_lore:[],on_commands:[],off_enchanted:false,on_enchanted:true,off_custom_model_data:null,on_custom_model_data:null
+    };
+    if(!w.item||w.item==="minecraft:stone")w.item=w.radio.off_item;
+    if(!w.name)w.name=w.radio.off_name;
+  }
+  if(kind==="indicator"){
+    try{
+      const sts=JSON.parse($("i_states")?.value||"[]");
+      w.indicator={score:$("i_score")?.value||"ind",states:sts.map(st=>({matches:String(st.matches),item:st.item||null,name:st.name?mkText(st.name):null,lore:[],enchanted:false,custom_model_data:null}))};
+    }catch(e){}
+  }
+  if(kind==="random"){
+    try{
+      const rews=JSON.parse($("rand_rew")?.value||"[]");
+      w.random={rewards:rews.map(r=>({weight:r.weight||1,commands:r.commands||[],functions:r.functions||[],message:r.message?mkText(r.message):null}))};
+    }catch(e){}
+  }
+  if(kind==="close"){if(!w.action_id)w.action_id="close_menu";if(!w.name)w.name=mkText("Close Menu",{color:"red"});if(!w.item||w.item==="minecraft:stone")w.item="minecraft:barrier";}
+  if(kind==="separator"){if(!w.action_id)w.action_id=`separator_${sel}`;if(!w.name)w.name=mkText(" ",{color:"dark_gray"});if(!w.item||w.item==="minecraft:stone")w.item="minecraft:gray_stained_glass_pane";w.clickable=false;}
+  setSlot(sel,w);
+}
+
+function buildMenu(){
+  const ns=validateIdentifier($("ns").value||"my_gui","namespace");
+  const mid=validateIdentifier($("menu").value||"main_menu","menu_id");
+  const ctype=$("ctype").value;
+  const cont=mkContainer({
+    type:ctype,
+    y_offset:+$("yoff").value||1,
+    pos:isBlockContainer({type:ctype})?[+$("posx").value,+$("posy").value,+$("posz").value]:null,
+    facing:$("facing").value
+  });
+  const det=[];
+  if($("det_shift").checked)det.push("shift");
+  if($("det_left").checked)det.push("left");
+  if($("det_drop").checked)det.push("drop");
+  if(!det.length)det.push("shift","left");
+  return{
+    namespace:ns,
+    menu_id:mid,
+    display_name:$("title").value||mid,
+    timer_ticks:+$("timer").value||900,
+    follow:$("follow").checked,
+    distance_close:+$("dist").value||32,
+    container:cont,
+    pages:pages.map((p,i)=>({index:i,name:p.name||`Page ${i}`,widgets:p.widgets,on_enter:[],layout:null,filler:null})),
+    extra_scores:[],
+    pack_description:null,
+    on_open:[],
+    on_close:[],
+    default_filler:$("filler").value||"minecraft:gray_stained_glass_pane",
+    layout:null,
+    fill_empty:$("fill_empty").checked,
+    message_prefix:null,
+    click_detection:det,
+    component_names:[],
+    group_names:[]
+  };
+}
+
+function compile(){
+  const diag=[];
+  try{
+    const menu=buildMenu();
+    const out=generateDatapack(menu);
+    const files={};
+    for(const[k,v]of out)files[k]=v;
+    diag.push(["info",`${menu.pages.length} sayfa, ${allWidgets(menu).length} widget, ${interactiveWidgets(menu).length} interaktif`]);
+    diag.push(["info",`Container: ${menu.container.type} (${containerSlotCount(menu.container)} slot)`]);
+    diag.push(["info",`Açma: /function ${menuFunctionPrefix(menu)}/open  veya  /trigger ${obj(menu,"open")}`]);
+    return{files,diag};
+  }catch(e){
+    diag.push(["error",String(e.message||e)]);
+    return{files:{},diag};
+  }
+}
+
 function renderOut(){
- var r=compile();cache=r.files;
- var seen={};$("diag").innerHTML=r.diag.filter(function(d){var k=d[1];return seen[k]?false:(seen[k]=1)}).map(function(d){return '<div class="d '+d[0]+'">'+esc(d[0]==="error"?"Hata":d[0]==="warning"?"Uyarı":"Bilgi")+": "+esc(d[1])+'</div>'}).join("");
- var names=Object.keys(r.files);if(!cur||!r.files[cur])cur=names[0];
- $("files").innerHTML=names.map(function(n){return '<button data-f="'+esc(n)+'" class="'+(n===cur?"a":"")+'">'+esc(n.replace(/^data\/[^\/]+\/function\//,"…/"))+'</button>'}).join("");
- var b=0;names.forEach(function(n){b+=new Blob([r.files[n]]).size});$("fmeta").textContent="("+names.length+" dosya, "+b+" bayt)";
- $("out").textContent=r.files[cur]}
-function all(){renderGrid();renderOut()}
-$("grid").onclick=function(e){var t=e.target.closest(".s");if(!t)return;readForm();sel=+t.dataset.i;loadForm();all()};
-$("insp").addEventListener("input",function(){readForm();all()});
-["rows","ver","cpf","ns","menu","title","pname","author","trig","anti"].forEach(function(i){$(i).addEventListener("input",function(){if(i==="rows"&&sel>=+$("rows").value*9){sel=null;loadForm()}all()})});
-$("files").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.f;renderOut()};
-$("clr").onclick=function(){if(sel!==null){delete slots[sel];loadForm();all()}};
-$("fill").onclick=function(){var n=+$("rows").value*9;for(var i=0;i<n;i++)if(!slots[i])slots[i]={slot:i,item:"minecraft:gray_stained_glass_pane",count:1,role:"decorative",name:" ",color:"#FFFFFF",lore:[],act:"none",msg:"",cmds:"",glint:false};loadForm();all()};
-$("copy").onclick=function(){var t=cache[cur]||"";function ok(){$("cs").textContent="Kopyalandı"}function fb(){var r=document.createRange();r.selectNodeContents($("out"));var s=getSelection();s.removeAllRanges();s.addRange(r);$("cs").textContent="Kopyalama engellendi; metin seçildi, Ctrl+C ile kopyala"}
- try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
-function crc(b){var t=crc.t,n,c,k,r=-1,i;if(!t){t=crc.t=[];for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}for(i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0}
-function u16(v){return[v&255,v>>8&255]}function u32(v){return[v&255,v>>8&255,v>>16&255,v>>>24&255]}
-function zip(files){var e=new TextEncoder(),L=[],C=[],off=0,names=Object.keys(files),cs=0;
- names.forEach(function(n){var nb=e.encode(n),d=e.encode(files[n]),c=crc(d),h=[].concat(u32(0x04034b50),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nb.length),u16(0)),
-  ch=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nb.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off));
-  L.push(new Uint8Array(h),nb,d);C.push(new Uint8Array(ch),nb);off+=h.length+nb.length+d.length;cs+=ch.length+nb.length});
- var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(names.length),u16(names.length),u32(cs),u32(off),u16(0)));
- return new Blob(L.concat(C,[end]),{type:'application/zip'})}
-$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(zip(compile().files));a.download=san($('ns').value,'qsl_gui')+'_'+san($('menu').value,'main_menu')+'.zip';document.body.appendChild(a);a.click();a.remove()};
-function norm(s,k){var R=['button','decorative','close','navigation'],A=['none','tellraw','give_item','command','close_gui'];return{slot:k,item:itemId(s.item),count:Math.max(1,Math.min(99,+s.count||1)),role:R.indexOf(s.role)<0?'button':s.role,name:String(s.name||''),color:hex(String(s.color||'#FFFFFF')).toLowerCase(),lore:Array.isArray(s.lore)?s.lore.map(String):[],act:A.indexOf(s.act)<0?'none':s.act,msg:String(s.msg||''),cmds:String(s.cmds||''),glint:!!s.glint}}
-var FL=['rows','ver','cpf','ns','menu','title','pname','author'],CK=['trig','anti'];
-$('pex').onclick=function(){readForm();var p={v:1,slots:slots};FL.forEach(function(i){p[i]=$(i).value});CK.forEach(function(i){p[i]=$(i).checked});$('pj').value=JSON.stringify(p,null,1);$('ps').textContent='Disa aktarildi'};
-$('pim').onclick=function(){try{var p=JSON.parse($('pj').value);if(!p||typeof p.slots!=='object'||!p.slots)throw 0;FL.forEach(function(i){if(p[i]!=null)$(i).value=String(p[i])});if(!$('ver').value)$('ver').value='61';if(!$('rows').value)$('rows').value='3';CK.forEach(function(i){if(typeof p[i]==='boolean')$(i).checked=p[i]});slots={};Object.keys(p.slots).forEach(function(k){var s=p.slots[k];if(s&&s.item&&+k>=0&&+k<54)slots[+k]=norm(s,+k)});sel=null;cur='';loadForm();all();$('ps').textContent='Yuklendi'}catch(e){$('ps').textContent='Gecersiz JSON'}};
-slots[10]={slot:10,item:"minecraft:diamond",count:1,role:"button",name:"Elmas Al",color:"#55FFFF",lore:["Tıkla ve 1 elmas kazan"],act:"give_item",msg:"minecraft:diamond",cmds:"",glint:true};
-slots[16]={slot:16,item:"minecraft:barrier",count:1,role:"close",name:"Kapat",color:"#FF5555",lore:[],act:"close_gui",msg:"",cmds:"",glint:false};
+  const r=compile();
+  cache=r.files;
+  const seen={};
+  $("diag").innerHTML=r.diag.filter(d=>{const k=d[1];return seen[k]?false:(seen[k]=1);}).map(d=>`<div class="d ${d[0]}">${d[0]==="error"?"Hata":d[0]==="warning"?"Uyarı":"Bilgi"}: ${esc(d[1])}</div>`).join("");
+  const names=Object.keys(r.files).sort();
+  if(!curFile||!r.files[curFile])curFile=names[0]||"";
+  $("files").innerHTML=names.map(n=>`<button data-f="${esc(n)}" class="${n===curFile?"a":""}">${esc(n.replace(/^data\/[^/]+\/function\//,"…/"))}</button>`).join("");
+  let b=0;names.forEach(n=>b+=new Blob([r.files[n]]).size);
+  $("fmeta").textContent=`(${names.length} dosya, ${b} bayt)`;
+  $("out").textContent=r.files[curFile]||"";
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);}
+function all(){renderPageTabs();renderGrid();renderOut();}
+
+$("grid").onclick=e=>{const t=e.target.closest(".s");if(!t)return;readForm();sel=+t.dataset.i;loadForm();all();};
+$("insp").addEventListener("input",()=>{readForm();all();});
+$("kind").onchange=()=>{extraFieldsFor($("kind").value);readForm();all();};
+$("pageTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;readForm();curPage=+b.dataset.p;sel=null;loadForm();all();};
+$("addPage").onclick=()=>{pages.push({index:pages.length,name:`Page ${pages.length}`,widgets:[]});curPage=pages.length-1;sel=null;all();};
+$("delPage").onclick=()=>{if(pages.length<=1)return;pages.splice(curPage,1);pages.forEach((p,i)=>p.index=i);curPage=Math.min(curPage,pages.length-1);sel=null;all();};
+["ns","menu","title","ctype","yoff","posx","posy","posz","facing","timer","dist","follow","fill_empty","det_shift","det_left","det_drop","filler"].forEach(id=>{$(id).addEventListener("input",()=>all());$(id).addEventListener("change",()=>all());});
+$("files").onclick=e=>{const b=e.target.closest("button");if(!b)return;curFile=b.dataset.f;renderOut();};
+$("clr").onclick=()=>{if(sel!==null){setSlot(sel,null);loadForm();all();}};
+$("fill").onclick=()=>{const slots=containerSlotCount(buildMenu().container);for(let i=0;i<slots;i++)if(!getSlot(i))setSlot(i,mkSeparatorWidget(i));loadForm();all();};
+$("copy").onclick=()=>{const t=cache[curFile]||"";navigator.clipboard.writeText(t).then(()=>$("cs").textContent="Kopyalandı").catch(()=>$("cs").textContent="Kopyalama engellendi");};
+function zip(files){const e=new TextEncoder(),L=[],C=[],off=0,names=Object.keys(files);let cs=0;function crc(b){let t=crc.t,n,c,k,r=-1,i;if(!t){t=crc.t=[];for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}}for(i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0;}function u16(v){return[v&255,v>>8&255];}function u32(v){return[v&255,v>>8&255,v>>16&255,v>>>24&255];}names.forEach(n=>{const nb=e.encode(n),d=e.encode(files[n]),c=crc(d),h=[].concat(u32(0x04034b50),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nb.length),u16(0)),ch=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nb.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off));L.push(new Uint8Array(h),nb,d);C.push(new Uint8Array(ch),nb);off+=h.length+nb.length+d.length;cs+=ch.length+nb.length;});const end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(names.length),u16(names.length),u32(cs),u32(off),u16(0)));return new Blob(L.concat(C,[end]),{type:"application/zip"});}
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(zip(compile().files));a.download=($("ns").value||"gui")+"_"+($("menu").value||"menu")+".zip";document.body.appendChild(a);a.click();a.remove();};
+$("pex").onclick=()=>{readForm();const p={v:2,pages,settings:{ns:$("ns").value,menu:$("menu").value,title:$("title").value,ctype:$("ctype").value,yoff:$("yoff").value,posx:$("posx").value,posy:$("posy").value,posz:$("posz").value,facing:$("facing").value,timer:$("timer").value,dist:$("dist").value,follow:$("follow").checked,fill_empty:$("fill_empty").checked,det_shift:$("det_shift").checked,det_left:$("det_left").checked,det_drop:$("det_drop").checked,filler:$("filler").value}};$("pj").value=JSON.stringify(p,null,2);$("ps").textContent="Dışa aktarıldı";};
+$("pim").onclick=()=>{try{const p=JSON.parse($("pj").value);if(p.pages){pages=p.pages;if(p.settings){Object.entries(p.settings).forEach(([k,v])=>{const el=$(k);if(el){if(el.type==="checkbox")el.checked=!!v;else el.value=v;}});}curPage=0;sel=null;loadForm();all();$("ps").textContent="Yüklendi";}else throw 0;}catch(e){$("ps").textContent="Geçersiz JSON";}};
+
+pages[0].widgets=[
+  mkWidget({slot:10,kind:"button",item:"minecraft:diamond",name:mkText("Elmas Al",{color:"#55FFFF"}),lore:[mkText("Tıkla ve 1 elmas kazan")],commands:["give @s minecraft:diamond 1"],enchanted:true}),
+  mkWidget({slot:16,kind:"close",item:"minecraft:barrier",name:mkText("Kapat",{color:"#FF5555"})})
+];
 sel=10;loadForm();all();
 })();
 </script>
