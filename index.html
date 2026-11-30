@@ -48,6 +48,7 @@ pre{margin:0;padding:10px;background:var(--bg);border:1px solid var(--bd);border
 <div class="row" style="margin-top:12px">
 <div><label>Satır</label><select id="rows"></select></div>
 <div><label>Sürüm</label><select id="ver"><option value="48">1.21.1</option><option value="57">1.21.3</option><option value="61" selected>1.21.4</option><option value="71">1.21.5</option></select></div>
+<div><label>Özel pack_format</label><input id="cpf" type="number" min="1" placeholder="boş = yukarıdaki"></div>
 </div>
 <div class="row">
 <div><label>Namespace</label><input id="ns" value="my_gui"></div>
@@ -79,11 +80,15 @@ pre{margin:0;padding:10px;background:var(--bg);border:1px solid var(--bd);border
 </section>
 
 <section class="card full">
+<h2>Proje (JSON)</h2><textarea id="pj" style="min-height:80px" placeholder="Dışa aktarılan JSON burada görünür; içe aktarmak için buraya yapıştır"></textarea><div class="row" style="margin-top:8px;flex:none"><button id="pex" style="flex:none">Dışa aktar</button><button id="pim" style="flex:none">İçe aktar</button><span id="ps" class="note" style="align-self:center"></span></div>
+</section>
+
+<section class="card full">
 <h2>Üretilen dosyalar <span id="fmeta" style="text-transform:none;letter-spacing:0"></span></h2>
 <div class="files" id="files"></div>
-<div class="row" style="margin-bottom:8px;flex:none"><button class="p" id="copy" style="flex:none">Dosyayı kopyala</button><span id="cs" class="note" style="align-self:center"></span></div>
+<div class="row" style="margin-bottom:8px;flex:none"><button class="p" id="copy" style="flex:none">Dosyayı kopyala</button><button id="dl" style="flex:none">Zip indir</button><span id="cs" class="note" style="align-self:center"></span></div>
 <div class="wrap"><pre id="out"></pre></div>
-<p class="note">Klasör yapısını dosya yollarına göre elle kur, sonra zip'le. Hiçbir komut bu sayfada Minecraft'ta test edilmedi.</p>
+<p class="note">Zip indir düğmesi yerelde veya kendi barındırmanda çalışır (claude.ai önizlemesinde engellenebilir). Hiçbir komut Minecraft'ta test edilmedi.</p>
 </section>
 </main>
 <script>
@@ -110,12 +115,26 @@ function stack(s,ns,menu){
  return s.item+"["+p.join(",")+"] "+s.count}
 function target(s,mc){return mc?"entity @s container."+s.slot:(s.slot<27?"block ~ ~ ~ container."+s.slot:"block ~1 ~ ~ container."+(s.slot-27))}
 function unlessRef(s,mc){return mc?"items entity @s container."+s.slot:(s.slot<27?"items block ~ ~ ~ container."+s.slot:"items block ~1 ~ ~ container."+(s.slot-27))}
+var CMDS=new Set('advancement attribute ban ban-ip banlist bossbar clear clone damage data datapack debug defaultgamemode deop difficulty effect enchant execute experience fill fillbiome forceload function gamemode gamerule give help item jfr kick kill list locate loot me msg op pardon pardon-ip particle perf place placefeature playsound publish random recipe reload return ride save-all save-off save-on say schedule scoreboard seed setblock setidletimeout setworldspawn spawnpoint spectate spreadplayers stop stopsound summon tag team teammsg tell tellraw testfor testforblock testforblocks tick time title tm tp transfer trigger weather whitelist worldborder xp'.split(' '));
+function bal(t){var d=0,q=false,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c==='\\')i++;else if(c==='"')q=false;continue}if(c==='"')q=true;else if(c==='{'||c==='[')d++;else if(c==='}'||c===']'){d--;if(d<0)return[!q,false]}}return[!q,d===0]}
+function lint(t){var o=[],b=bal(t),f=t.split(/\s+/)[0].toLowerCase();
+ if(!b[1])o.push(['error','Dengesiz [ ] veya { }; fonksiyon dosyasi ayristirilamaz.']);
+ if(!b[0])o.push(['error','Dengesiz cift tirnak.']);
+ if(!CMDS.has(f))o.push(['error','Bilinmeyen komut: '+f]);
+ if(f==='execute'){if(!/\brun\b/.test(t))o.push(['error','execute, run olmadan hicbir sey yapmaz.']);else if(/\brun\s*$/.test(t))o.push(['error','run sonrasinda komut yok.'])}
+ if(/(^|\s)@a(\s|$)/.test(t)&&f!=='tellraw'&&f!=='title')o.push(['warning','@a herkesi hedefler; tek tik tum oyunculari etkiler.']);
+ if(/@e\b(?!\[)/.test(t))o.push(['warning','Secicisiz @e yuklu tum varliklari eser.']);
+ if(f==='function'&&!/^[a-z0-9_.-]+:[a-z0-9_.\/-]+$/.test(t.split(/\s+/)[1]||''))o.push(['error','function icin ad alanli yol gerekir (or. pack:menu/open).']);
+ if(f==='scoreboard'&&!/\b(objectives|players)\b/.test(t))o.push(['error','scoreboard alt komutu eksik: objectives veya players.']);
+ return o}
 function slotCmds(s,diag){
  var o=[];
  if(s.act==="tellraw"&&s.msg.trim())o.push("tellraw @s "+JSON.stringify({text:s.msg.trim().slice(0,320),color:"#55FF55"}));
  if(s.act==="give_item"){o.push("give @s "+itemId(s.msg||"diamond")+" 1")}
  if(s.act==="command"){s.cmds.split("\n").forEach(function(r){var c=cmdLine(r);if(!c)return;var d=danger(c);
   if(d){diag.push(["error","Slot "+s.slot+": '"+d+"' yönetici komutu engellendi."]);return}
+  var bad=false;lint(c).forEach(function(x){if(x[0]==='error')bad=true;diag.push([x[0],'Slot '+s.slot+': '+x[1]+(x[0]==='error'?' (komut atlandi)':'')])});
+  if(bad)return;
   if(/@p|@r/.test(c))diag.push(["warning","Slot "+s.slot+": @p/@r yerine tıklayanı kesin hedefleyen @s önerilir."]);
   o.push(c)})}
  return o}
@@ -129,7 +148,7 @@ function compile(){
  if(!list.length)diag.push(["warning","Hiç eşya tanımlı değil."]);
  var tobj="qsl."+ns+"."+menu,tag="qsl_ses_"+ns+"_"+menu,tj=JSON.stringify(tc($("title").value||"Menü","#FFFFFF",true)).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
  var key="{qsl_gui:1b,ns:"+es(ns)+",menu:"+es(menu)+"}",B="data/"+ns+"/function/menu/"+menu+"/";
- files["pack.mcmeta"]=JSON.stringify({pack:{pack_format:pf,supported_formats:{min_inclusive:48,max_inclusive:71},description:pn+" (Chest GUI Üreticisi)"}},null,2)+"\n";
+ var cpf=parseInt($('cpf').value,10),dsc=pn+' (Chest GUI Üreticisi)';if(cpf>0)diag.push(['info','Özel pack_format '+cpf+': pack.mcmeta min_format/max_format olarak yazildi; dogrulanmadi.']);files['pack.mcmeta']=JSON.stringify({pack:cpf>0?{description:dsc,min_format:cpf,max_format:cpf}:{pack_format:pf,supported_formats:{min_inclusive:48,max_inclusive:71},description:dsc}},null,2)+'\n';
  files["data/minecraft/tags/function/load.json"]=JSON.stringify({values:[ns+":load"]},null,2)+"\n";
  files["data/minecraft/tags/function/tick.json"]=JSON.stringify({values:[ns+":tick"]},null,2)+"\n";
  var trig=$("trig").checked,load=["scoreboard objectives add qsl.sid dummy","scoreboard objectives add qsl.open dummy"];
@@ -201,12 +220,25 @@ function renderOut(){
 function all(){renderGrid();renderOut()}
 $("grid").onclick=function(e){var t=e.target.closest(".s");if(!t)return;readForm();sel=+t.dataset.i;loadForm();all()};
 $("insp").addEventListener("input",function(){readForm();all()});
-["rows","ver","ns","menu","title","pname","author","trig","anti"].forEach(function(i){$(i).addEventListener("input",function(){if(i==="rows"&&sel>=+$("rows").value*9){sel=null;loadForm()}all()})});
+["rows","ver","cpf","ns","menu","title","pname","author","trig","anti"].forEach(function(i){$(i).addEventListener("input",function(){if(i==="rows"&&sel>=+$("rows").value*9){sel=null;loadForm()}all()})});
 $("files").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.f;renderOut()};
 $("clr").onclick=function(){if(sel!==null){delete slots[sel];loadForm();all()}};
 $("fill").onclick=function(){var n=+$("rows").value*9;for(var i=0;i<n;i++)if(!slots[i])slots[i]={slot:i,item:"minecraft:gray_stained_glass_pane",count:1,role:"decorative",name:" ",color:"#FFFFFF",lore:[],act:"none",msg:"",cmds:"",glint:false};loadForm();all()};
 $("copy").onclick=function(){var t=cache[cur]||"";function ok(){$("cs").textContent="Kopyalandı"}function fb(){var r=document.createRange();r.selectNodeContents($("out"));var s=getSelection();s.removeAllRanges();s.addRange(r);$("cs").textContent="Kopyalama engellendi; metin seçildi, Ctrl+C ile kopyala"}
  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+function crc(b){var t=crc.t,n,c,k,r=-1,i;if(!t){t=crc.t=[];for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}for(i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0}
+function u16(v){return[v&255,v>>8&255]}function u32(v){return[v&255,v>>8&255,v>>16&255,v>>>24&255]}
+function zip(files){var e=new TextEncoder(),L=[],C=[],off=0,names=Object.keys(files),cs=0;
+ names.forEach(function(n){var nb=e.encode(n),d=e.encode(files[n]),c=crc(d),h=[].concat(u32(0x04034b50),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nb.length),u16(0)),
+  ch=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x800),u16(0),u16(0),u16(0x21),u32(c),u32(d.length),u32(d.length),u16(nb.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off));
+  L.push(new Uint8Array(h),nb,d);C.push(new Uint8Array(ch),nb);off+=h.length+nb.length+d.length;cs+=ch.length+nb.length});
+ var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(names.length),u16(names.length),u32(cs),u32(off),u16(0)));
+ return new Blob(L.concat(C,[end]),{type:'application/zip'})}
+$('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(zip(compile().files));a.download=san($('ns').value,'qsl_gui')+'_'+san($('menu').value,'main_menu')+'.zip';document.body.appendChild(a);a.click();a.remove()};
+function norm(s,k){var R=['button','decorative','close','navigation'],A=['none','tellraw','give_item','command','close_gui'];return{slot:k,item:itemId(s.item),count:Math.max(1,Math.min(99,+s.count||1)),role:R.indexOf(s.role)<0?'button':s.role,name:String(s.name||''),color:hex(String(s.color||'#FFFFFF')).toLowerCase(),lore:Array.isArray(s.lore)?s.lore.map(String):[],act:A.indexOf(s.act)<0?'none':s.act,msg:String(s.msg||''),cmds:String(s.cmds||''),glint:!!s.glint}}
+var FL=['rows','ver','cpf','ns','menu','title','pname','author'],CK=['trig','anti'];
+$('pex').onclick=function(){readForm();var p={v:1,slots:slots};FL.forEach(function(i){p[i]=$(i).value});CK.forEach(function(i){p[i]=$(i).checked});$('pj').value=JSON.stringify(p,null,1);$('ps').textContent='Disa aktarildi'};
+$('pim').onclick=function(){try{var p=JSON.parse($('pj').value);if(!p||typeof p.slots!=='object'||!p.slots)throw 0;FL.forEach(function(i){if(p[i]!=null)$(i).value=String(p[i])});if(!$('ver').value)$('ver').value='61';if(!$('rows').value)$('rows').value='3';CK.forEach(function(i){if(typeof p[i]==='boolean')$(i).checked=p[i]});slots={};Object.keys(p.slots).forEach(function(k){var s=p.slots[k];if(s&&s.item&&+k>=0&&+k<54)slots[+k]=norm(s,+k)});sel=null;cur='';loadForm();all();$('ps').textContent='Yuklendi'}catch(e){$('ps').textContent='Gecersiz JSON'}};
 slots[10]={slot:10,item:"minecraft:diamond",count:1,role:"button",name:"Elmas Al",color:"#55FFFF",lore:["Tıkla ve 1 elmas kazan"],act:"give_item",msg:"minecraft:diamond",cmds:"",glint:true};
 slots[16]={slot:16,item:"minecraft:barrier",count:1,role:"close",name:"Kapat",color:"#FF5555",lore:[],act:"close_gui",msg:"",cmds:"",glint:false};
 sel=10;loadForm();all();
